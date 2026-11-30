@@ -39,10 +39,12 @@
           "lifetime_usage_amount_cents": 120,
           "created_at": "2022-04-29T08:59:51Z",
           "usage_threshold": {
-            "id": "7b6a2799-6db5-4f82-8362-1483b65f8f90",
+            "lago_id": "7b6a2799-6db5-4f82-8362-1483b65f8f90",
             "threshold_display_name": "Threshold 1",
             "amount_cents": 100,
-            "recurring": false
+            "recurring": false,
+            "created_at": "2022-04-29T08:59:51Z",
+            "updated_at": "2022-04-29T08:59:51Z"
           }
         }
       ],
