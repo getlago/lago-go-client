@@ -3,6 +3,7 @@ package lago
 import (
 	"os"
 	"testing"
+	"time"
 
 	qt "github.com/frankban/quicktest"
 )
@@ -185,8 +186,17 @@ var tests = []struct {
 	{
 		fixture: "invoice_created",
 		test: func(object any) bool {
-			_, ok := object.(*Invoice)
-			return ok
+			invoice, ok := object.(*Invoice)
+			if !ok || len(invoice.AppliedUsageThreshold) != 1 {
+				return false
+			}
+			applied := invoice.AppliedUsageThreshold[0]
+			return applied.LifetimeUsageAmountCents == 120 &&
+				applied.UsageThreshold.LagoID.String() == "7b6a2799-6db5-4f82-8362-1483b65f8f90" &&
+				applied.UsageThreshold.ThresholdDisplayName == "Threshold 1" &&
+				applied.UsageThreshold.AmountCents == 100 &&
+				!applied.UsageThreshold.Recurring &&
+				applied.UsageThreshold.UpdatedAt.Format(time.RFC3339) == "2022-04-29T08:59:51Z"
 		},
 	},
 	{
