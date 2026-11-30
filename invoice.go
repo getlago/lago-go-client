@@ -261,7 +261,7 @@ type Invoice struct {
 	AppliedInvoiceCustomSections []InvoiceAppliedInvoiceCustomSection `json:"applied_invoice_custom_sections,omitempty"`
 	AppliedTaxes                 []InvoiceAppliedTax                  `json:"applied_taxes,omitempty"`
 	ErrorDetails                 []InvoiceErrorDetail                 `json:"error_details,omitempty"`
-	AppliedUsageThreshold        []AppliedUsageThreshold              `json:"applied_usage_threshold,omitempty"`
+	AppliedUsageThreshold        []AppliedUsageThreshold              `json:"applied_usage_thresholds,omitempty"`
 }
 
 type InvoicePaymentDetails struct {

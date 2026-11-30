@@ -2,6 +2,7 @@ package lago_test
 
 import (
 	"context"
+	"maps"
 	"testing"
 	"time"
 
@@ -235,6 +236,48 @@ func assertPaymentUrlResponse(c *qt.C, result *InvoicePaymentDetails) {
 	c.Assert(result.ExternalCustomerID, qt.Equals, "cust_1234")
 	c.Assert(result.PaymentProvider, qt.Equals, "stripe")
 	c.Assert(result.PaymentUrl, qt.Equals, "https://example.com/payment")
+}
+
+func TestInvoiceRequest_Get(t *testing.T) {
+	t.Run("When the invoice is a progressive billing invoice", func(t *testing.T) {
+		c := qt.New(t)
+
+		invoice := maps.Clone(mockInvoice)
+		invoice["invoice_type"] = "progressive_billing"
+		invoice["applied_usage_thresholds"] = []map[string]any{
+			{
+				"lifetime_usage_amount_cents": 15000,
+				"created_at":                  "2022-04-29T08:59:51Z",
+				"usage_threshold": map[string]any{
+					"lago_id":                "1a901a90-1a90-1a90-1a90-1a901a901a91",
+					"threshold_display_name": "Threshold 1",
+					"amount_cents":           10000,
+					"recurring":              false,
+					"created_at":             "2022-04-29T08:59:51Z",
+					"updated_at":             "2022-04-29T08:59:51Z",
+				},
+			},
+		}
+
+		server := lt.NewMockServer(c).
+			MatchMethod("GET").
+			MatchPath("/api/v1/invoices/1a901a90-1a90-1a90-1a90-1a901a901a90").
+			MockResponse(map[string]any{"invoice": invoice})
+		defer server.Close()
+
+		result, err := server.Client().Invoice().Get(context.Background(), "1a901a90-1a90-1a90-1a90-1a901a901a90")
+
+		c.Assert(err == nil, qt.IsTrue)
+		c.Assert(result.InvoiceType, qt.Equals, InvoiceType("progressive_billing"))
+		c.Assert(result.AppliedUsageThreshold, qt.HasLen, 1)
+		applied := result.AppliedUsageThreshold[0]
+		c.Assert(applied.LifetimeUsageAmountCents, qt.Equals, 15000)
+		c.Assert(applied.CreatedAt.Format(time.RFC3339), qt.Equals, "2022-04-29T08:59:51Z")
+		c.Assert(applied.UsageThreshold.LagoID.String(), qt.Equals, "1a901a90-1a90-1a90-1a90-1a901a901a91")
+		c.Assert(applied.UsageThreshold.ThresholdDisplayName, qt.Equals, "Threshold 1")
+		c.Assert(applied.UsageThreshold.AmountCents, qt.Equals, 10000)
+		c.Assert(applied.UsageThreshold.Recurring, qt.IsFalse)
+	})
 }
 
 func TestInvoiceRequest_GetList(t *testing.T) {
