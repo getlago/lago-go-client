@@ -1,4 +1,4 @@
-// Code generated from Lago OpenAPI da58e617cebd16c790cca833e5cf697eaa36a08a; DO NOT EDIT.
+// Code generated from Lago OpenAPI fdb05a70dea2c243467b0dd886416d38a2159e8f; DO NOT EDIT.
 
 package v2
 
@@ -202,6 +202,7 @@ type ContractAppliedRateCardUpdate struct {
 
 type ContractCreate struct {
 	ExternalID           string                                        `json:"external_id"`
+	Code                 string                                        `json:"code"`
 	ExternalCustomerID   string                                        `json:"external_customer_id"`
 	Name                 Optional[string]                              `json:"name,omitzero"`
 	PlanCode             Optional[string]                              `json:"plan_code,omitzero"`
@@ -1194,6 +1195,7 @@ type InvoiceCustomSectionObject struct {
 type ContractObject struct {
 	LagoID                     string                           `json:"lago_id"`
 	ExternalID                 string                           `json:"external_id"`
+	Code                       *string                          `json:"code"`
 	LagoCustomerID             string                           `json:"lago_customer_id"`
 	ExternalCustomerID         string                           `json:"external_customer_id"`
 	Name                       *string                          `json:"name"`
@@ -1224,6 +1226,7 @@ type ContractsPaginated struct {
 
 type ContractBaseInput struct {
 	ExternalID           Optional[string]                                 `json:"external_id,omitzero"`
+	Code                 Optional[string]                                 `json:"code,omitzero"`
 	ExternalCustomerID   Optional[string]                                 `json:"external_customer_id,omitzero"`
 	Name                 Optional[string]                                 `json:"name,omitzero"`
 	PlanCode             Optional[string]                                 `json:"plan_code,omitzero"`

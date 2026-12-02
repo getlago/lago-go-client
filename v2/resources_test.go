@@ -38,6 +38,10 @@ func TestResourceInputsAndActions(t *testing.T) {
 			_, err := c.Contract().Publish(context.Background(), "contract-1", Query{"contract_code": "default", "expands": []string{"applied_rate_cards"}})
 			return err
 		}},
+		{"update selected contract", "/contracts/contract-1", "PUT", `{"contract":{"name":"Updated contract"}}`, "Contract", Query{"contract_code": "annual + default"}, func(c *Client) error {
+			_, err := c.Contract().Update(context.Background(), &ContractUpdate{Name: Value("Updated contract")}, "contract-1", Query{"contract_code": "annual + default"})
+			return err
+		}},
 		{"list taxes", "/taxes", "GET", "", "TaxesPaginated", Query{"limit": 2, "include_total_count": false}, func(c *Client) error {
 			_, err := c.Tax().GetList(context.Background(), Query{"limit": 2, "include_total_count": false})
 			return err
@@ -86,12 +90,13 @@ func TestDraftAndWebhookModels(t *testing.T) {
 			t.Fatal(err)
 		}
 		envelope["contract"]["status"] = "draft"
+		envelope["contract"]["code"] = "initial"
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			var body map[string]map[string]any
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Error(err)
 			}
-			if body["contract"]["status"] != "draft" || body["contract"]["started_at"] != "2027-01-01T00:00:00Z" {
+			if body["contract"]["code"] != "initial" || body["contract"]["status"] != "draft" || body["contract"]["started_at"] != "2027-01-01T00:00:00Z" {
 				t.Errorf("unexpected draft: %v", body)
 			}
 			if err := json.NewEncoder(w).Encode(envelope); err != nil {
@@ -99,8 +104,8 @@ func TestDraftAndWebhookModels(t *testing.T) {
 			}
 		}))
 		defer server.Close()
-		contract, err := New().SetBaseURL(server.URL).Contract().Create(context.Background(), &ContractCreate{ExternalID: "contract-1", ExternalCustomerID: "customer-1", Status: Value("draft"), StartedAt: Value("2027-01-01T00:00:00Z")})
-		if err != nil || contract.Status != "draft" {
+		contract, err := New().SetBaseURL(server.URL).Contract().Create(context.Background(), &ContractCreate{ExternalID: "contract-1", Code: "initial", ExternalCustomerID: "customer-1", Status: Value("draft"), StartedAt: Value("2027-01-01T00:00:00Z")})
+		if err != nil || contract.Status != "draft" || contract.Code == nil || *contract.Code != "initial" {
 			t.Fatalf("unexpected draft: %v %v", contract, err)
 		}
 	})
@@ -152,5 +157,26 @@ func TestRatePropertiesRejectRemovedFieldAndKeepCustomProperties(t *testing.T) {
 	}
 	if !jsonEqual(t, actual, data) {
 		t.Fatalf("custom pricing data lost: %s", actual)
+	}
+}
+
+func TestContractResponseNullableCode(t *testing.T) {
+	var contract ContractObject
+	if err := json.Unmarshal([]byte(`{"code":null}`), &contract); err != nil {
+		t.Fatal(err)
+	}
+	if contract.Code != nil {
+		t.Fatal("expected a null contract code")
+	}
+	data, err := json.Marshal(contract)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		t.Fatal(err)
+	}
+	if string(fields["code"]) != "null" {
+		t.Fatalf("nullable code missing from response: %s", data)
 	}
 }

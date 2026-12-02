@@ -1,5 +1,5 @@
-// Code generated from Lago OpenAPI da58e617cebd16c790cca833e5cf697eaa36a08a; DO NOT EDIT.
+// Code generated from Lago OpenAPI fdb05a70dea2c243467b0dd886416d38a2159e8f; DO NOT EDIT.
 
 package v2
 
-const OpenAPIRevision = "da58e617cebd16c790cca833e5cf697eaa36a08a"
+const OpenAPIRevision = "fdb05a70dea2c243467b0dd886416d38a2159e8f"

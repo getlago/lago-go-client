@@ -1,7 +1,7 @@
 # API v2 (beta)
 
 The Go client supports all 156 operations in the [v2 OpenAPI specification at commit
-`da58e61`](https://github.com/getlago/lago-openapi/blob/da58e617cebd16c790cca833e5cf697eaa36a08a/openapi-v2.yaml).
+`fdb05a7`](https://github.com/getlago/lago-openapi/blob/fdb05a70dea2c243467b0dd886416d38a2159e8f/openapi-v2.yaml).
 
 ## Configure the client
 
@@ -127,6 +127,7 @@ Methods with no response body, such as `ResendEmail`, return only an error.
 ```go
 contract, err := client.Contract().Create(ctx, &lagov2.ContractCreate{
     ExternalID: "contract-123",
+    Code: "initial",
     ExternalCustomerID: "customer-123",
     Status: lagov2.Value("draft"),
     StartedAt: lagov2.Value("2027-01-01T00:00:00Z"),
@@ -139,7 +140,18 @@ endpoint, err := client.WebhookEndpoint().Create(ctx, &lagov2.WebhookEndpointCre
 ```
 
 Drafts require a start timestamp and do not bill until published.
-Pass `contract_code` in the publish query when several contracts share an external ID.
+A contract code is required on creation and cannot be changed. Pass `contract_code` in a `Query`
+when several contracts share the external ID, including canceled and terminated contracts.
+The selector is optional when the external ID identifies a single contract. It applies to contract
+retrieval, updates, termination, publishing, current usage, and nested rate cards and phases.
+
+```go
+contract, err = client.Contract().Update(ctx, &lagov2.ContractUpdate{
+    Name: lagov2.Value("Updated contract"),
+}, "contract-123", lagov2.Query{"contract_code": "initial"})
+cards, err := client.ContractAppliedRateCard("contract-123").GetList(ctx, lagov2.Query{"contract_code": "initial"})
+```
+
 New webhook endpoints use Standard Webhooks signing. Signing-key expansions require webhook endpoint write permission.
 Webhook list and delete operations do not support expansions.
 
