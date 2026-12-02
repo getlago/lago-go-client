@@ -1,5 +1,8 @@
 # API v2 (beta)
 
+The Go client supports all 156 operations in the [v2 OpenAPI specification at commit
+`da58e61`](https://github.com/getlago/lago-openapi/blob/da58e617cebd16c790cca833e5cf697eaa36a08a/openapi-v2.yaml).
+
 ## Configure the client
 
 Import the v2 package from the existing Go module:
@@ -19,6 +22,33 @@ The default HTTP timeout is 10 seconds. Use `SetHTTPClient` to supply a configur
 and pass a `context.Context` to each resource method for cancellation or request deadlines.
 Configure the client before sharing it between goroutines.
 
+## Create, retrieve, and update resources
+
+Methods follow the existing Go client's naming: `Create`, `Get`, `GetList`, `Update`, `Patch`, and `Delete`.
+Update methods accept the attributes before the resource identifier.
+
+```go
+ctx := context.Background()
+
+tax, err := client.Tax().Create(ctx, &lagov2.TaxCreate{
+    Code: "vat",
+    Name: "VAT",
+    Rate: "20",
+})
+if err != nil {
+    return err
+}
+
+tax, err = client.Tax().Get(ctx, tax.Code)
+tax, err = client.Tax().Update(ctx, &lagov2.TaxUpdate{Name: lagov2.Value("VAT 20%")}, "vat")
+tax, err = client.Tax().Patch(ctx, &lagov2.TaxUpdate{Description: lagov2.Null[string]()}, "vat")
+```
+
+Pass resource attributes directly. Methods add the JSON root key required by the endpoint.
+They accept the corresponding attribute struct or a map. Types such as `TaxCreate` and `TaxUpdate`
+contain attributes; types such as `TaxCreateInput` describe the complete OpenAPI request envelope.
+Action inputs such as `VoidInvoiceInput` and `RetryInvoicePaymentInput` describe the full action body.
+
 ## Omitted fields and explicit nulls
 
 Optional input fields use `Optional[T]`:
@@ -27,8 +57,91 @@ Optional input fields use `Optional[T]`:
 - Use `Value(value)` to send a value, including `false`, zero, empty strings, empty slices, and empty maps.
 - Use `Null[T]()` to send an explicit JSON null.
 
-Use `IsSet`, `IsNull`, and `Get` to inspect an optional field. Maps can also express these choices directly:
-an absent key is omitted and a key with a nil value sends null.
+For example, `TaxUpdate{Name: Value("VAT")}` sends only `name`, while
+`TaxUpdate{Description: Null[string]()}` sends a null `description`.
+When an optional field accepts several JSON types, use `Value[any](value)`.
+Maps can also represent these choices directly: an absent key is omitted and a key with a nil value sends null.
+The server validates supplied attributes.
+
+## Responses and precision
+
+Single-resource methods return typed pointers such as `*TaxObject`.
+List methods retain their typed response envelope, including the collection and pagination metadata.
+Optional response fields use pointers. Required nullable fields can also be nil.
+
+Decimal strings remain strings, and timestamp strings retain their precision.
+Numbers in fields that accept multiple types are decoded as `json.Number` rather than `float64`.
+Pricing models retain supported custom fields in `AdditionalProperties` as `json.RawMessage` values.
+The typed rate-property models reject the removed top-level `pricing_group_keys` field.
+
+## Cursor pagination and filters
+
+```go
+page, err := client.Customer().GetList(ctx, lagov2.Query{
+    "limit": 20,
+    "include_total_count": true,
+    "currencies": []string{"EUR", "USD"},
+    "metadata": map[string]string{"reference": "account-123"},
+})
+if err != nil {
+    return err
+}
+for _, customer := range page.Customers {
+    fmt.Println(customer.ExternalID)
+}
+if page.Meta.NextCursor != nil {
+    nextPage, err := client.Customer().GetList(ctx, lagov2.Query{"after": *page.Meta.NextCursor, "limit": 20})
+    // Handle err and nextPage.
+}
+```
+
+Use either `after` or `before`, with `limit` instead of v1's `page` and `per_page`.
+Treat cursors as opaque strings. Counts are returned only when requested on the first page.
+Rate and rate-phase lists return complete collections without pagination metadata.
+
+`Query` encodes arrays as repeated bracketed parameters and nested maps using bracket notation.
+Nil query values are omitted; false, zero, and empty strings are sent.
+Use only the filters and expansions supported by the endpoint.
+
+## Nested resources and actions
+
+```go
+filters, err := client.ProductFilter("storage").GetList(ctx)
+rates, err := client.RateCardRate("storage-rates").GetList(ctx)
+phases, err := client.PlanRatePhase("standard", "storage-rates").GetList(ctx)
+
+invoice, err := client.Invoice().Void(ctx, "invoice-id", &lagov2.VoidInvoiceInput{
+    GenerateCreditNote: lagov2.Value(false),
+})
+metadata, err := client.CreditNote().ReplaceMetadata(ctx, "credit-note-id", map[string]string{"reference": "account-123"})
+```
+
+Pass parent identifiers when obtaining a nested resource, then pass the child identifier to its methods.
+Identifiers are encoded as individual path segments, including periods in metadata keys.
+Metadata methods accept the metadata map directly. `ReplaceMetadata` replaces all keys;
+`UpdateMetadata` and `PatchMetadata` merge keys.
+Methods with no response body, such as `ResendEmail`, return only an error.
+
+## Draft contracts and webhook signing keys
+
+```go
+contract, err := client.Contract().Create(ctx, &lagov2.ContractCreate{
+    ExternalID: "contract-123",
+    ExternalCustomerID: "customer-123",
+    Status: lagov2.Value("draft"),
+    StartedAt: lagov2.Value("2027-01-01T00:00:00Z"),
+})
+contract, err = client.Contract().Publish(ctx, "contract-123", lagov2.Query{"expands": []string{"applied_rate_cards"}})
+
+endpoint, err := client.WebhookEndpoint().Create(ctx, &lagov2.WebhookEndpointCreate{
+    WebhookURL: "https://example.com/webhooks/lago",
+}, lagov2.Query{"expands": []string{"signing_keys"}})
+```
+
+Drafts require a start timestamp and do not bill until published.
+Pass `contract_code` in the publish query when several contracts share an external ID.
+New webhook endpoints use Standard Webhooks signing. Signing-key expansions require webhook endpoint write permission.
+Webhook list and delete operations do not support expansions.
 
 ## Errors and retries
 
@@ -51,3 +164,19 @@ V2 reuses the existing root package's `lago.RetryPolicy`, including `OnRateLimit
 The default is three total attempts for HTTP 429 responses. `SetRetryPolicy(nil)` disables retries.
 Retries preserve the request body and respect context cancellation. Customize retry settings with
 `lago.DefaultRetryPolicy()` and `SetRetryPolicy(policy)`.
+
+## Supported resources
+
+Resource accessors include `Tax`, `ProductCategory`, `Product`, `ProductFilter`, `RateCard`, `RateCardRate`,
+`Plan`, `PlanAppliedRateCard`, `PlanRatePhase`, `Contract`, `ContractAppliedRateCard`, `ContractRatePhase`,
+`Invoice`, `Fee`, `Payment`, `PaymentRequest`, `PaymentReceipt`, `CreditNote`, `Customer`, `Organization`,
+`BillingEntity`, `BillableMetric`, `Event`, `ActivityLog`, `APILog`, `SecurityLog`, and `WebhookEndpoint`.
+`CatalogPlan` is an alias for `Plan`.
+
+The resource files under `v2/` define all supported methods and their signatures.
+Only operations present in the pinned v2 specification are exposed.
+
+## Tests
+
+Run the existing mocked test suite with `go test ./...`. The v2 tests use local mock HTTP servers
+and cover every documented operation and all 188 schema samples.

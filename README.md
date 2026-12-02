@@ -58,16 +58,17 @@ For detailed usage, refer to the [lago API reference](https://doc.getlago.com/ap
 
 ### API v2 (beta)
 
-Configure the separate API v2 client:
+Use the separate v2 package for native API v2 endpoints:
 
 ```go
 import lagov2 "github.com/getlago/lago-go-client/v2"
 
 client := lagov2.New().SetApiKey("your-api-key")
+page, err := client.Customer().GetList(ctx, lagov2.Query{"limit": 20})
 ```
 
 The existing root package continues to use API v1.
-See the [API v2 guide](docs/api-v2.md) for configuration, errors, and retries.
+See the [API v2 guide](docs/api-v2.md) for configuration, input models, pagination, and errors.
 
 ### Standard Webhooks
 
