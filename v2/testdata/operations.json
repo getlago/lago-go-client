@@ -1,5 +1,5 @@
 {
-  "openapi_revision": "fdb05a70dea2c243467b0dd886416d38a2159e8f",
+  "openapi_revision": "a63d2a81b6302d2539b64acec9dc94b1f57e1af0",
   "openapi_sha256": "71eee96af78dfcb1ec697d77212b60a8852a2d7626a24ee4716a996db0ae643a",
   "operations": [
     {"operation_id":"findAllTaxes","resource":"Tax","action":"GetList","parents":[],"ids":[],"body_first":false,"http":"GET","path":"/taxes","request_schema":null,"request_root":null,"response_schema":"TaxesPaginated","response_root":null,"query":{"limit":2,"after":"cursor+/=","include_total_count":false}},
