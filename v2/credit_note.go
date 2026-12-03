@@ -16,7 +16,7 @@ func (r *CreditNoteService) GetList(ctx context.Context, options ...Query) (*Cre
 }
 
 // Create calls POST /credit_notes.
-func (r *CreditNoteService) Create(ctx context.Context, input any, options ...Query) (*CreditNoteObject, error) {
+func (r *CreditNoteService) Create(ctx context.Context, input *CreditNoteCreate, options ...Query) (*CreditNoteObject, error) {
 	var result CreditNote
 	if err := r.client.request(ctx, "POST", "/credit_notes", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"credit_note": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *CreditNoteService) Get(ctx context.Context, lagoID string, options ...Q
 }
 
 // Update calls PUT /credit_notes/{lago_id}.
-func (r *CreditNoteService) Update(ctx context.Context, input any, lagoID string, options ...Query) (*CreditNoteObject, error) {
+func (r *CreditNoteService) Update(ctx context.Context, input *CreditNoteUpdate, lagoID string, options ...Query) (*CreditNoteObject, error) {
 	var result CreditNote
 	if err := r.client.request(ctx, "PUT", "/credit_notes/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"credit_note": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *CreditNoteService) Update(ctx context.Context, input any, lagoID string
 }
 
 // Patch calls PATCH /credit_notes/{lago_id}.
-func (r *CreditNoteService) Patch(ctx context.Context, input any, lagoID string, options ...Query) (*CreditNoteObject, error) {
+func (r *CreditNoteService) Patch(ctx context.Context, input *CreditNoteUpdate, lagoID string, options ...Query) (*CreditNoteObject, error) {
 	var result CreditNote
 	if err := r.client.request(ctx, "PATCH", "/credit_notes/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"credit_note": input}, &result); err != nil {
 		return nil, err
@@ -52,7 +52,7 @@ func (r *CreditNoteService) Patch(ctx context.Context, input any, lagoID string,
 }
 
 // Estimate calls POST /credit_notes/estimate.
-func (r *CreditNoteService) Estimate(ctx context.Context, input any, options ...Query) (*EstimatedCreditNoteObject, error) {
+func (r *CreditNoteService) Estimate(ctx context.Context, input *CreditNoteEstimate, options ...Query) (*EstimatedCreditNoteObject, error) {
 	var result EstimatedCreditNote
 	if err := r.client.request(ctx, "POST", "/credit_notes/estimate", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"credit_note": input}, &result); err != nil {
 		return nil, err
@@ -79,7 +79,7 @@ func (r *CreditNoteService) DownloadXML(ctx context.Context, lagoID string, opti
 }
 
 // ResendEmail calls POST /credit_notes/{lago_id}/resend_email.
-func (r *CreditNoteService) ResendEmail(ctx context.Context, lagoID string, input any, options ...Query) error {
+func (r *CreditNoteService) ResendEmail(ctx context.Context, lagoID string, input *ResendEmailInput, options ...Query) error {
 	return r.client.request(ctx, "POST", "/credit_notes/{lago_id}/resend_email", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), input, nil)
 }
 
@@ -93,7 +93,7 @@ func (r *CreditNoteService) Void(ctx context.Context, lagoID string, options ...
 }
 
 // ReplaceMetadata calls POST /credit_notes/{credit_note_id}/metadata.
-func (r *CreditNoteService) ReplaceMetadata(ctx context.Context, creditNoteID string, input any, options ...Query) (map[string]any, error) {
+func (r *CreditNoteService) ReplaceMetadata(ctx context.Context, creditNoteID string, input map[string]*string, options ...Query) (map[string]any, error) {
 	var result Metadata
 	if err := r.client.request(ctx, "POST", "/credit_notes/{credit_note_id}/metadata", r.identifiers(map[string]string{"credit_note_id": creditNoteID}), mergeQuery(options), map[string]any{"metadata": input}, &result); err != nil {
 		return nil, err
@@ -102,7 +102,7 @@ func (r *CreditNoteService) ReplaceMetadata(ctx context.Context, creditNoteID st
 }
 
 // UpdateMetadata calls PUT /credit_notes/{credit_note_id}/metadata.
-func (r *CreditNoteService) UpdateMetadata(ctx context.Context, creditNoteID string, input any, options ...Query) (map[string]any, error) {
+func (r *CreditNoteService) UpdateMetadata(ctx context.Context, creditNoteID string, input map[string]*string, options ...Query) (map[string]any, error) {
 	var result Metadata
 	if err := r.client.request(ctx, "PUT", "/credit_notes/{credit_note_id}/metadata", r.identifiers(map[string]string{"credit_note_id": creditNoteID}), mergeQuery(options), map[string]any{"metadata": input}, &result); err != nil {
 		return nil, err
@@ -111,7 +111,7 @@ func (r *CreditNoteService) UpdateMetadata(ctx context.Context, creditNoteID str
 }
 
 // PatchMetadata calls PATCH /credit_notes/{credit_note_id}/metadata.
-func (r *CreditNoteService) PatchMetadata(ctx context.Context, creditNoteID string, input any, options ...Query) (map[string]any, error) {
+func (r *CreditNoteService) PatchMetadata(ctx context.Context, creditNoteID string, input map[string]*string, options ...Query) (map[string]any, error) {
 	var result Metadata
 	if err := r.client.request(ctx, "PATCH", "/credit_notes/{credit_note_id}/metadata", r.identifiers(map[string]string{"credit_note_id": creditNoteID}), mergeQuery(options), map[string]any{"metadata": input}, &result); err != nil {
 		return nil, err

@@ -25,6 +25,6 @@ func (r *PaymentReceiptService) Get(ctx context.Context, lagoID string, options 
 }
 
 // ResendEmail calls POST /payment_receipts/{lago_id}/resend_email.
-func (r *PaymentReceiptService) ResendEmail(ctx context.Context, lagoID string, input any, options ...Query) error {
+func (r *PaymentReceiptService) ResendEmail(ctx context.Context, lagoID string, input *ResendEmailInput, options ...Query) error {
 	return r.client.request(ctx, "POST", "/payment_receipts/{lago_id}/resend_email", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), input, nil)
 }

@@ -16,7 +16,7 @@ func (r *CustomerService) GetList(ctx context.Context, options ...Query) (*Custo
 }
 
 // Create calls POST /customers.
-func (r *CustomerService) Create(ctx context.Context, input any, options ...Query) (*CustomerEndpointObject, error) {
+func (r *CustomerService) Create(ctx context.Context, input *CustomerCreate, options ...Query) (*CustomerEndpointObject, error) {
 	var result Customer
 	if err := r.client.request(ctx, "POST", "/customers", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"customer": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *CustomerService) Get(ctx context.Context, externalID string, options ..
 }
 
 // Update calls PUT /customers/{external_id}.
-func (r *CustomerService) Update(ctx context.Context, input any, externalID string, options ...Query) (*CustomerEndpointObject, error) {
+func (r *CustomerService) Update(ctx context.Context, input *CustomerUpdate, externalID string, options ...Query) (*CustomerEndpointObject, error) {
 	var result Customer
 	if err := r.client.request(ctx, "PUT", "/customers/{external_id}", r.identifiers(map[string]string{"external_id": externalID}), mergeQuery(options), map[string]any{"customer": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *CustomerService) Update(ctx context.Context, input any, externalID stri
 }
 
 // Patch calls PATCH /customers/{external_id}.
-func (r *CustomerService) Patch(ctx context.Context, input any, externalID string, options ...Query) (*CustomerEndpointObject, error) {
+func (r *CustomerService) Patch(ctx context.Context, input *CustomerUpdate, externalID string, options ...Query) (*CustomerEndpointObject, error) {
 	var result Customer
 	if err := r.client.request(ctx, "PATCH", "/customers/{external_id}", r.identifiers(map[string]string{"external_id": externalID}), mergeQuery(options), map[string]any{"customer": input}, &result); err != nil {
 		return nil, err

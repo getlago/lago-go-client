@@ -16,7 +16,7 @@ func (r *ProductService) GetList(ctx context.Context, options ...Query) (*Produc
 }
 
 // Create calls POST /products.
-func (r *ProductService) Create(ctx context.Context, input any, options ...Query) (*ProductObject, error) {
+func (r *ProductService) Create(ctx context.Context, input *ProductCreate, options ...Query) (*ProductObject, error) {
 	var result Product
 	if err := r.client.request(ctx, "POST", "/products", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"product": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ProductService) Get(ctx context.Context, code string, options ...Query)
 }
 
 // Update calls PUT /products/{code}.
-func (r *ProductService) Update(ctx context.Context, input any, code string, options ...Query) (*ProductObject, error) {
+func (r *ProductService) Update(ctx context.Context, input *ProductUpdate, code string, options ...Query) (*ProductObject, error) {
 	var result Product
 	if err := r.client.request(ctx, "PUT", "/products/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"product": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *ProductService) Update(ctx context.Context, input any, code string, opt
 }
 
 // Patch calls PATCH /products/{code}.
-func (r *ProductService) Patch(ctx context.Context, input any, code string, options ...Query) (*ProductObject, error) {
+func (r *ProductService) Patch(ctx context.Context, input *ProductUpdate, code string, options ...Query) (*ProductObject, error) {
 	var result Product
 	if err := r.client.request(ctx, "PATCH", "/products/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"product": input}, &result); err != nil {
 		return nil, err

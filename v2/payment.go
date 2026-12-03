@@ -16,7 +16,7 @@ func (r *PaymentService) GetList(ctx context.Context, options ...Query) (*Paymen
 }
 
 // Create calls POST /payments.
-func (r *PaymentService) Create(ctx context.Context, input any, options ...Query) (*PaymentObject, error) {
+func (r *PaymentService) Create(ctx context.Context, input *PaymentCreate, options ...Query) (*PaymentObject, error) {
 	var result Payment
 	if err := r.client.request(ctx, "POST", "/payments", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"payment": input}, &result); err != nil {
 		return nil, err

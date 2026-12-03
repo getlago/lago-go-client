@@ -16,7 +16,7 @@ func (r *ContractRatePhaseService) GetList(ctx context.Context, options ...Query
 }
 
 // Create calls POST /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases.
-func (r *ContractRatePhaseService) Create(ctx context.Context, input any, options ...Query) (*RatePhaseObject, error) {
+func (r *ContractRatePhaseService) Create(ctx context.Context, input *RatePhaseCreate, options ...Query) (*RatePhaseObject, error) {
 	var result ContractRatePhase
 	if err := r.client.request(ctx, "POST", "/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err
@@ -25,7 +25,7 @@ func (r *ContractRatePhaseService) Create(ctx context.Context, input any, option
 }
 
 // Update calls PUT /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}.
-func (r *ContractRatePhaseService) Update(ctx context.Context, input any, code string, options ...Query) (*RatePhaseObject, error) {
+func (r *ContractRatePhaseService) Update(ctx context.Context, input *RatePhaseUpdate, code string, options ...Query) (*RatePhaseObject, error) {
 	var result ContractRatePhase
 	if err := r.client.request(ctx, "PUT", "/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ContractRatePhaseService) Update(ctx context.Context, input any, code s
 }
 
 // Patch calls PATCH /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}.
-func (r *ContractRatePhaseService) Patch(ctx context.Context, input any, code string, options ...Query) (*RatePhaseObject, error) {
+func (r *ContractRatePhaseService) Patch(ctx context.Context, input *RatePhaseUpdate, code string, options ...Query) (*RatePhaseObject, error) {
 	var result ContractRatePhase
 	if err := r.client.request(ctx, "PATCH", "/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err

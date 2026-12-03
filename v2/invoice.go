@@ -25,7 +25,7 @@ func (r *InvoiceService) Get(ctx context.Context, lagoID string, options ...Quer
 }
 
 // Update calls PUT /invoices/{lago_id}.
-func (r *InvoiceService) Update(ctx context.Context, input any, lagoID string, options ...Query) (*InvoiceObject, error) {
+func (r *InvoiceService) Update(ctx context.Context, input *InvoiceUpdate, lagoID string, options ...Query) (*InvoiceObject, error) {
 	var result Invoice
 	if err := r.client.request(ctx, "PUT", "/invoices/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"invoice": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *InvoiceService) Update(ctx context.Context, input any, lagoID string, o
 }
 
 // Patch calls PATCH /invoices/{lago_id}.
-func (r *InvoiceService) Patch(ctx context.Context, input any, lagoID string, options ...Query) (*InvoiceObject, error) {
+func (r *InvoiceService) Patch(ctx context.Context, input *InvoiceUpdate, lagoID string, options ...Query) (*InvoiceObject, error) {
 	var result Invoice
 	if err := r.client.request(ctx, "PATCH", "/invoices/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"invoice": input}, &result); err != nil {
 		return nil, err
@@ -52,7 +52,7 @@ func (r *InvoiceService) Delete(ctx context.Context, lagoID string, options ...Q
 }
 
 // Void calls POST /invoices/{lago_id}/void.
-func (r *InvoiceService) Void(ctx context.Context, lagoID string, input any, options ...Query) (*InvoiceObject, error) {
+func (r *InvoiceService) Void(ctx context.Context, lagoID string, input *VoidInvoiceInput, options ...Query) (*InvoiceObject, error) {
 	var result Invoice
 	if err := r.client.request(ctx, "POST", "/invoices/{lago_id}/void", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), input, &result); err != nil {
 		return nil, err
@@ -79,7 +79,7 @@ func (r *InvoiceService) DownloadPDF(ctx context.Context, lagoID string, options
 }
 
 // ResendEmail calls POST /invoices/{lago_id}/resend_email.
-func (r *InvoiceService) ResendEmail(ctx context.Context, lagoID string, input any, options ...Query) error {
+func (r *InvoiceService) ResendEmail(ctx context.Context, lagoID string, input *ResendEmailInput, options ...Query) error {
 	return r.client.request(ctx, "POST", "/invoices/{lago_id}/resend_email", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), input, nil)
 }
 
@@ -93,7 +93,7 @@ func (r *InvoiceService) RetryTaxes(ctx context.Context, lagoID string, options 
 }
 
 // RetryPayment calls POST /invoices/{lago_id}/retry_payment.
-func (r *InvoiceService) RetryPayment(ctx context.Context, lagoID string, input any, options ...Query) error {
+func (r *InvoiceService) RetryPayment(ctx context.Context, lagoID string, input *RetryInvoicePaymentInput, options ...Query) error {
 	return r.client.request(ctx, "POST", "/invoices/{lago_id}/retry_payment", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), input, nil)
 }
 

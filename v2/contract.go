@@ -16,7 +16,7 @@ func (r *ContractService) GetList(ctx context.Context, options ...Query) (*Contr
 }
 
 // Create calls POST /contracts.
-func (r *ContractService) Create(ctx context.Context, input any, options ...Query) (*ContractObject, error) {
+func (r *ContractService) Create(ctx context.Context, input *ContractCreate, options ...Query) (*ContractObject, error) {
 	var result Contract
 	if err := r.client.request(ctx, "POST", "/contracts", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"contract": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ContractService) Get(ctx context.Context, externalID string, options ..
 }
 
 // Update calls PUT /contracts/{external_id}.
-func (r *ContractService) Update(ctx context.Context, input any, externalID string, options ...Query) (*ContractObject, error) {
+func (r *ContractService) Update(ctx context.Context, input *ContractUpdate, externalID string, options ...Query) (*ContractObject, error) {
 	var result Contract
 	if err := r.client.request(ctx, "PUT", "/contracts/{external_id}", r.identifiers(map[string]string{"external_id": externalID}), mergeQuery(options), map[string]any{"contract": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *ContractService) Update(ctx context.Context, input any, externalID stri
 }
 
 // Patch calls PATCH /contracts/{external_id}.
-func (r *ContractService) Patch(ctx context.Context, input any, externalID string, options ...Query) (*ContractObject, error) {
+func (r *ContractService) Patch(ctx context.Context, input *ContractUpdate, externalID string, options ...Query) (*ContractObject, error) {
 	var result Contract
 	if err := r.client.request(ctx, "PATCH", "/contracts/{external_id}", r.identifiers(map[string]string{"external_id": externalID}), mergeQuery(options), map[string]any{"contract": input}, &result); err != nil {
 		return nil, err

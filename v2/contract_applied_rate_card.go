@@ -16,7 +16,7 @@ func (r *ContractAppliedRateCardService) GetList(ctx context.Context, options ..
 }
 
 // Create calls POST /contracts/{contract_external_id}/applied_rate_cards.
-func (r *ContractAppliedRateCardService) Create(ctx context.Context, input any, options ...Query) (*ContractAppliedRateCardObject, error) {
+func (r *ContractAppliedRateCardService) Create(ctx context.Context, input *ContractAppliedRateCardCreate, options ...Query) (*ContractAppliedRateCardObject, error) {
 	var result ContractAppliedRateCard
 	if err := r.client.request(ctx, "POST", "/contracts/{contract_external_id}/applied_rate_cards", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"applied_rate_card": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ContractAppliedRateCardService) Get(ctx context.Context, code string, o
 }
 
 // Update calls PUT /contracts/{contract_external_id}/applied_rate_cards/{code}.
-func (r *ContractAppliedRateCardService) Update(ctx context.Context, input any, code string, options ...Query) (*ContractAppliedRateCardObject, error) {
+func (r *ContractAppliedRateCardService) Update(ctx context.Context, input *ContractAppliedRateCardUpdate, code string, options ...Query) (*ContractAppliedRateCardObject, error) {
 	var result ContractAppliedRateCard
 	if err := r.client.request(ctx, "PUT", "/contracts/{contract_external_id}/applied_rate_cards/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"applied_rate_card": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *ContractAppliedRateCardService) Update(ctx context.Context, input any, 
 }
 
 // Patch calls PATCH /contracts/{contract_external_id}/applied_rate_cards/{code}.
-func (r *ContractAppliedRateCardService) Patch(ctx context.Context, input any, code string, options ...Query) (*ContractAppliedRateCardObject, error) {
+func (r *ContractAppliedRateCardService) Patch(ctx context.Context, input *ContractAppliedRateCardUpdate, code string, options ...Query) (*ContractAppliedRateCardObject, error) {
 	var result ContractAppliedRateCard
 	if err := r.client.request(ctx, "PATCH", "/contracts/{contract_external_id}/applied_rate_cards/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"applied_rate_card": input}, &result); err != nil {
 		return nil, err

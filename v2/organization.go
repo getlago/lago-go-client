@@ -16,7 +16,7 @@ func (r *OrganizationService) Get(ctx context.Context, options ...Query) (*Organ
 }
 
 // Update calls PUT /organizations.
-func (r *OrganizationService) Update(ctx context.Context, input any, options ...Query) (*OrganizationObject, error) {
+func (r *OrganizationService) Update(ctx context.Context, input *OrganizationUpdate, options ...Query) (*OrganizationObject, error) {
 	var result Organization
 	if err := r.client.request(ctx, "PUT", "/organizations", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"organization": input}, &result); err != nil {
 		return nil, err

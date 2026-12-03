@@ -16,7 +16,7 @@ func (r *BillableMetricService) GetList(ctx context.Context, options ...Query) (
 }
 
 // Create calls POST /billable_metrics.
-func (r *BillableMetricService) Create(ctx context.Context, input any, options ...Query) (*BillableMetricEndpointObject, error) {
+func (r *BillableMetricService) Create(ctx context.Context, input *BillableMetricCreate, options ...Query) (*BillableMetricEndpointObject, error) {
 	var result BillableMetric
 	if err := r.client.request(ctx, "POST", "/billable_metrics", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"billable_metric": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *BillableMetricService) Get(ctx context.Context, code string, options ..
 }
 
 // Update calls PUT /billable_metrics/{code}.
-func (r *BillableMetricService) Update(ctx context.Context, input any, code string, options ...Query) (*BillableMetricEndpointObject, error) {
+func (r *BillableMetricService) Update(ctx context.Context, input *BillableMetricUpdate, code string, options ...Query) (*BillableMetricEndpointObject, error) {
 	var result BillableMetric
 	if err := r.client.request(ctx, "PUT", "/billable_metrics/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"billable_metric": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *BillableMetricService) Update(ctx context.Context, input any, code stri
 }
 
 // Patch calls PATCH /billable_metrics/{code}.
-func (r *BillableMetricService) Patch(ctx context.Context, input any, code string, options ...Query) (*BillableMetricEndpointObject, error) {
+func (r *BillableMetricService) Patch(ctx context.Context, input *BillableMetricUpdate, code string, options ...Query) (*BillableMetricEndpointObject, error) {
 	var result BillableMetric
 	if err := r.client.request(ctx, "PATCH", "/billable_metrics/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"billable_metric": input}, &result); err != nil {
 		return nil, err

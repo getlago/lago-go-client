@@ -16,7 +16,7 @@ func (r *ProductCategoryService) GetList(ctx context.Context, options ...Query) 
 }
 
 // Create calls POST /product_categories.
-func (r *ProductCategoryService) Create(ctx context.Context, input any, options ...Query) (*ProductCategoryObject, error) {
+func (r *ProductCategoryService) Create(ctx context.Context, input *ProductCategoryCreate, options ...Query) (*ProductCategoryObject, error) {
 	var result ProductCategory
 	if err := r.client.request(ctx, "POST", "/product_categories", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"product_category": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ProductCategoryService) Get(ctx context.Context, code string, options .
 }
 
 // Update calls PUT /product_categories/{code}.
-func (r *ProductCategoryService) Update(ctx context.Context, input any, code string, options ...Query) (*ProductCategoryObject, error) {
+func (r *ProductCategoryService) Update(ctx context.Context, input *ProductCategoryUpdate, code string, options ...Query) (*ProductCategoryObject, error) {
 	var result ProductCategory
 	if err := r.client.request(ctx, "PUT", "/product_categories/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"product_category": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *ProductCategoryService) Update(ctx context.Context, input any, code str
 }
 
 // Patch calls PATCH /product_categories/{code}.
-func (r *ProductCategoryService) Patch(ctx context.Context, input any, code string, options ...Query) (*ProductCategoryObject, error) {
+func (r *ProductCategoryService) Patch(ctx context.Context, input *ProductCategoryUpdate, code string, options ...Query) (*ProductCategoryObject, error) {
 	var result ProductCategory
 	if err := r.client.request(ctx, "PATCH", "/product_categories/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"product_category": input}, &result); err != nil {
 		return nil, err

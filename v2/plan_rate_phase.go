@@ -16,7 +16,7 @@ func (r *PlanRatePhaseService) GetList(ctx context.Context, options ...Query) (*
 }
 
 // Create calls POST /plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases.
-func (r *PlanRatePhaseService) Create(ctx context.Context, input any, options ...Query) (*RatePhaseObject, error) {
+func (r *PlanRatePhaseService) Create(ctx context.Context, input *RatePhaseCreate, options ...Query) (*RatePhaseObject, error) {
 	var result PlanRatePhase
 	if err := r.client.request(ctx, "POST", "/plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err
@@ -25,7 +25,7 @@ func (r *PlanRatePhaseService) Create(ctx context.Context, input any, options ..
 }
 
 // Update calls PUT /plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}.
-func (r *PlanRatePhaseService) Update(ctx context.Context, input any, code string, options ...Query) (*RatePhaseObject, error) {
+func (r *PlanRatePhaseService) Update(ctx context.Context, input *RatePhaseUpdate, code string, options ...Query) (*RatePhaseObject, error) {
 	var result PlanRatePhase
 	if err := r.client.request(ctx, "PUT", "/plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *PlanRatePhaseService) Update(ctx context.Context, input any, code strin
 }
 
 // Patch calls PATCH /plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}.
-func (r *PlanRatePhaseService) Patch(ctx context.Context, input any, code string, options ...Query) (*RatePhaseObject, error) {
+func (r *PlanRatePhaseService) Patch(ctx context.Context, input *RatePhaseUpdate, code string, options ...Query) (*RatePhaseObject, error) {
 	var result PlanRatePhase
 	if err := r.client.request(ctx, "PATCH", "/plans/{plan_code}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate_phase": input}, &result); err != nil {
 		return nil, err

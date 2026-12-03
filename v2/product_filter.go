@@ -16,7 +16,7 @@ func (r *ProductFilterService) GetList(ctx context.Context, options ...Query) (*
 }
 
 // Create calls POST /products/{product_code}/filters.
-func (r *ProductFilterService) Create(ctx context.Context, input any, options ...Query) (*ProductFilterObject, error) {
+func (r *ProductFilterService) Create(ctx context.Context, input *ProductFilterCreate, options ...Query) (*ProductFilterObject, error) {
 	var result ProductFilter
 	if err := r.client.request(ctx, "POST", "/products/{product_code}/filters", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"filter": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *ProductFilterService) Get(ctx context.Context, code string, options ...
 }
 
 // Update calls PUT /products/{product_code}/filters/{code}.
-func (r *ProductFilterService) Update(ctx context.Context, input any, code string, options ...Query) (*ProductFilterObject, error) {
+func (r *ProductFilterService) Update(ctx context.Context, input *ProductFilterUpdate, code string, options ...Query) (*ProductFilterObject, error) {
 	var result ProductFilter
 	if err := r.client.request(ctx, "PUT", "/products/{product_code}/filters/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"filter": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *ProductFilterService) Update(ctx context.Context, input any, code strin
 }
 
 // Patch calls PATCH /products/{product_code}/filters/{code}.
-func (r *ProductFilterService) Patch(ctx context.Context, input any, code string, options ...Query) (*ProductFilterObject, error) {
+func (r *ProductFilterService) Patch(ctx context.Context, input *ProductFilterUpdate, code string, options ...Query) (*ProductFilterObject, error) {
 	var result ProductFilter
 	if err := r.client.request(ctx, "PATCH", "/products/{product_code}/filters/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"filter": input}, &result); err != nil {
 		return nil, err

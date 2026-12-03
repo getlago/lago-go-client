@@ -16,7 +16,7 @@ func (r *BillingEntityService) GetList(ctx context.Context, options ...Query) (*
 }
 
 // Create calls POST /billing_entities.
-func (r *BillingEntityService) Create(ctx context.Context, input any, options ...Query) (*BillingEntityObject, error) {
+func (r *BillingEntityService) Create(ctx context.Context, input *BillingEntityCreate, options ...Query) (*BillingEntityObject, error) {
 	var result BillingEntity
 	if err := r.client.request(ctx, "POST", "/billing_entities", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"billing_entity": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *BillingEntityService) Get(ctx context.Context, code string, options ...
 }
 
 // Update calls PUT /billing_entities/{code}.
-func (r *BillingEntityService) Update(ctx context.Context, input any, code string, options ...Query) (*BillingEntityObject, error) {
+func (r *BillingEntityService) Update(ctx context.Context, input *BillingEntityUpdate, code string, options ...Query) (*BillingEntityObject, error) {
 	var result BillingEntity
 	if err := r.client.request(ctx, "PUT", "/billing_entities/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"billing_entity": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *BillingEntityService) Update(ctx context.Context, input any, code strin
 }
 
 // Patch calls PATCH /billing_entities/{code}.
-func (r *BillingEntityService) Patch(ctx context.Context, input any, code string, options ...Query) (*BillingEntityObject, error) {
+func (r *BillingEntityService) Patch(ctx context.Context, input *BillingEntityUpdate, code string, options ...Query) (*BillingEntityObject, error) {
 	var result BillingEntity
 	if err := r.client.request(ctx, "PATCH", "/billing_entities/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"billing_entity": input}, &result); err != nil {
 		return nil, err

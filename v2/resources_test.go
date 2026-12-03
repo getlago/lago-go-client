@@ -27,7 +27,7 @@ func TestResourceInputsAndActions(t *testing.T) {
 			return err
 		}},
 		{"replace metadata", "/credit_notes/cn-1/metadata", "POST", `{"metadata":{}}`, "Metadata", nil, func(c *Client) error {
-			_, err := c.CreditNote().ReplaceMetadata(context.Background(), "cn-1", map[string]string{})
+			_, err := c.CreditNote().ReplaceMetadata(context.Background(), "cn-1", map[string]*string{})
 			return err
 		}},
 		{"list drafts", "/contracts", "GET", "", "ContractsPaginated", Query{"status": []string{"draft"}}, func(c *Client) error {

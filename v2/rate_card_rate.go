@@ -16,7 +16,7 @@ func (r *RateCardRateService) GetList(ctx context.Context, options ...Query) (*R
 }
 
 // Create calls POST /rate_cards/{rate_card_code}/rates.
-func (r *RateCardRateService) Create(ctx context.Context, input any, options ...Query) (*RateCardRateObject, error) {
+func (r *RateCardRateService) Create(ctx context.Context, input *RateCardRateCreate, options ...Query) (*RateCardRateObject, error) {
 	var result RateCardRate
 	if err := r.client.request(ctx, "POST", "/rate_cards/{rate_card_code}/rates", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"rate": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *RateCardRateService) Get(ctx context.Context, code string, options ...Q
 }
 
 // Update calls PUT /rate_cards/{rate_card_code}/rates/{code}.
-func (r *RateCardRateService) Update(ctx context.Context, input any, code string, options ...Query) (*RateCardRateObject, error) {
+func (r *RateCardRateService) Update(ctx context.Context, input *RateCardRateUpdate, code string, options ...Query) (*RateCardRateObject, error) {
 	var result RateCardRate
 	if err := r.client.request(ctx, "PUT", "/rate_cards/{rate_card_code}/rates/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *RateCardRateService) Update(ctx context.Context, input any, code string
 }
 
 // Patch calls PATCH /rate_cards/{rate_card_code}/rates/{code}.
-func (r *RateCardRateService) Patch(ctx context.Context, input any, code string, options ...Query) (*RateCardRateObject, error) {
+func (r *RateCardRateService) Patch(ctx context.Context, input *RateCardRateUpdate, code string, options ...Query) (*RateCardRateObject, error) {
 	var result RateCardRate
 	if err := r.client.request(ctx, "PATCH", "/rate_cards/{rate_card_code}/rates/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"rate": input}, &result); err != nil {
 		return nil, err

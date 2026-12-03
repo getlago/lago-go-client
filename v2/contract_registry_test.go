@@ -2,23 +2,38 @@
 
 package v2
 
-import "context"
+import (
+	"context"
+	"encoding/json"
+)
 
 var operationCalls = map[string]func(*Client, context.Context, any, Query, map[string]string) (any, error){
 	"findAllTaxes": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Tax().GetList(ctx, query)
 	},
 	"createTax": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Tax().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*TaxCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Tax().Create(ctx, typed, query)
 	},
 	"findTax": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Tax().Get(ctx, ids["code"], query)
 	},
 	"updateTax": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Tax().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*TaxUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Tax().Update(ctx, typed, ids["code"], query)
 	},
 	"patchTax": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Tax().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*TaxUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Tax().Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyTax": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Tax().Delete(ctx, ids["code"], query)
@@ -27,16 +42,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.ProductCategory().GetList(ctx, query)
 	},
 	"createProductCategory": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductCategory().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*ProductCategoryCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductCategory().Create(ctx, typed, query)
 	},
 	"findProductCategory": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ProductCategory().Get(ctx, ids["code"], query)
 	},
 	"updateProductCategory": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductCategory().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductCategoryUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductCategory().Update(ctx, typed, ids["code"], query)
 	},
 	"patchProductCategory": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductCategory().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductCategoryUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductCategory().Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyProductCategory": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ProductCategory().Delete(ctx, ids["code"], query)
@@ -45,16 +72,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Product().GetList(ctx, query)
 	},
 	"createProduct": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Product().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*ProductCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Product().Create(ctx, typed, query)
 	},
 	"findProduct": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Product().Get(ctx, ids["code"], query)
 	},
 	"updateProduct": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Product().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Product().Update(ctx, typed, ids["code"], query)
 	},
 	"patchProduct": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Product().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Product().Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyProduct": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Product().Delete(ctx, ids["code"], query)
@@ -63,16 +102,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.ProductFilter(ids["product_code"]).GetList(ctx, query)
 	},
 	"createProductFilter": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductFilter(ids["product_code"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*ProductFilterCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductFilter(ids["product_code"]).Create(ctx, typed, query)
 	},
 	"findProductFilter": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ProductFilter(ids["product_code"]).Get(ctx, ids["code"], query)
 	},
 	"updateProductFilter": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductFilter(ids["product_code"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductFilterUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductFilter(ids["product_code"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchProductFilter": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ProductFilter(ids["product_code"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ProductFilterUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ProductFilter(ids["product_code"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyProductFilter": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ProductFilter(ids["product_code"]).Delete(ctx, ids["code"], query)
@@ -81,16 +132,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.RateCard().GetList(ctx, query)
 	},
 	"createRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCard().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*RateCardCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCard().Create(ctx, typed, query)
 	},
 	"findRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.RateCard().Get(ctx, ids["code"], query)
 	},
 	"updateRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCard().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCard().Update(ctx, typed, ids["code"], query)
 	},
 	"patchRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCard().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCard().Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.RateCard().Delete(ctx, ids["code"], query)
@@ -99,16 +162,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.RateCardRate(ids["rate_card_code"]).GetList(ctx, query)
 	},
 	"createRateCardRate": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCardRate(ids["rate_card_code"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*RateCardRateCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCardRate(ids["rate_card_code"]).Create(ctx, typed, query)
 	},
 	"findRateCardRate": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.RateCardRate(ids["rate_card_code"]).Get(ctx, ids["code"], query)
 	},
 	"updateRateCardRate": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCardRate(ids["rate_card_code"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RateCardRateUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCardRate(ids["rate_card_code"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchRateCardRate": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.RateCardRate(ids["rate_card_code"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RateCardRateUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.RateCardRate(ids["rate_card_code"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyRateCardRate": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.RateCardRate(ids["rate_card_code"]).Delete(ctx, ids["code"], query)
@@ -117,31 +192,55 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Plan().GetList(ctx, query)
 	},
 	"createCatalogPlan": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Plan().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*CatalogPlanCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Plan().Create(ctx, typed, query)
 	},
 	"findCatalogPlan": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Plan().Get(ctx, ids["code"], query)
 	},
 	"updateCatalogPlan": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Plan().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*CatalogPlanUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Plan().Update(ctx, typed, ids["code"], query)
 	},
 	"patchCatalogPlan": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Plan().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*CatalogPlanUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Plan().Patch(ctx, typed, ids["code"], query)
 	},
 	"findAllPlanAppliedRateCards": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PlanAppliedRateCard(ids["plan_code"]).GetList(ctx, query)
 	},
 	"createPlanAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanAppliedRateCard(ids["plan_code"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*PlanAppliedRateCardCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanAppliedRateCard(ids["plan_code"]).Create(ctx, typed, query)
 	},
 	"findPlanAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PlanAppliedRateCard(ids["plan_code"]).Get(ctx, ids["code"], query)
 	},
 	"updatePlanAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanAppliedRateCard(ids["plan_code"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*PlanAppliedRateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanAppliedRateCard(ids["plan_code"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchPlanAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanAppliedRateCard(ids["plan_code"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*PlanAppliedRateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanAppliedRateCard(ids["plan_code"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyPlanAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PlanAppliedRateCard(ids["plan_code"]).Delete(ctx, ids["code"], query)
@@ -150,13 +249,25 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).GetList(ctx, query)
 	},
 	"createPlanRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*RatePhaseCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Create(ctx, typed, query)
 	},
 	"updatePlanRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RatePhaseUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchPlanRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RatePhaseUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyPlanRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PlanRatePhase(ids["plan_code"], ids["applied_rate_card_code"]).Delete(ctx, ids["code"], query)
@@ -165,16 +276,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.ContractAppliedRateCard(ids["contract_external_id"]).GetList(ctx, query)
 	},
 	"createContractAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractAppliedRateCard(ids["contract_external_id"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*ContractAppliedRateCardCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractAppliedRateCard(ids["contract_external_id"]).Create(ctx, typed, query)
 	},
 	"findContractAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ContractAppliedRateCard(ids["contract_external_id"]).Get(ctx, ids["code"], query)
 	},
 	"updateContractAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractAppliedRateCard(ids["contract_external_id"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ContractAppliedRateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractAppliedRateCard(ids["contract_external_id"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchContractAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractAppliedRateCard(ids["contract_external_id"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*ContractAppliedRateCardUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractAppliedRateCard(ids["contract_external_id"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyContractAppliedRateCard": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ContractAppliedRateCard(ids["contract_external_id"]).Delete(ctx, ids["code"], query)
@@ -183,13 +306,25 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).GetList(ctx, query)
 	},
 	"createContractRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Create(ctx, input, query)
+		typed, err := decodeOperationInput[*RatePhaseCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Create(ctx, typed, query)
 	},
 	"updateContractRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RatePhaseUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Update(ctx, typed, ids["code"], query)
 	},
 	"patchContractRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*RatePhaseUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyContractRatePhase": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ContractRatePhase(ids["contract_external_id"], ids["applied_rate_card_code"]).Delete(ctx, ids["code"], query)
@@ -198,16 +333,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Contract().GetList(ctx, query)
 	},
 	"createContract": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Contract().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*ContractCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Contract().Create(ctx, typed, query)
 	},
 	"findContract": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Contract().Get(ctx, ids["external_id"], query)
 	},
 	"updateContract": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Contract().Update(ctx, input, ids["external_id"], query)
+		typed, err := decodeOperationInput[*ContractUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Contract().Update(ctx, typed, ids["external_id"], query)
 	},
 	"patchContract": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Contract().Patch(ctx, input, ids["external_id"], query)
+		typed, err := decodeOperationInput[*ContractUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Contract().Patch(ctx, typed, ids["external_id"], query)
 	},
 	"destroyContract": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Contract().Delete(ctx, ids["external_id"], query)
@@ -225,16 +372,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Invoice().Get(ctx, ids["lago_id"], query)
 	},
 	"updateInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Invoice().Update(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*InvoiceUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Invoice().Update(ctx, typed, ids["lago_id"], query)
 	},
 	"patchInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Invoice().Patch(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*InvoiceUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Invoice().Patch(ctx, typed, ids["lago_id"], query)
 	},
 	"destroyInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Invoice().Delete(ctx, ids["lago_id"], query)
 	},
 	"voidInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Invoice().Void(ctx, ids["lago_id"], input, query)
+		typed, err := decodeOperationInput[*VoidInvoiceInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Invoice().Void(ctx, ids["lago_id"], typed, query)
 	},
 	"loseDisputeInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Invoice().LoseDispute(ctx, ids["lago_id"], query)
@@ -243,13 +402,21 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Invoice().DownloadPDF(ctx, ids["lago_id"], query)
 	},
 	"resendEmailInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return nil, c.Invoice().ResendEmail(ctx, ids["lago_id"], input, query)
+		typed, err := decodeOperationInput[*ResendEmailInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return nil, c.Invoice().ResendEmail(ctx, ids["lago_id"], typed, query)
 	},
 	"retryTaxesInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Invoice().RetryTaxes(ctx, ids["lago_id"], query)
 	},
 	"retryPaymentInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return nil, c.Invoice().RetryPayment(ctx, ids["lago_id"], input, query)
+		typed, err := decodeOperationInput[*RetryInvoicePaymentInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return nil, c.Invoice().RetryPayment(ctx, ids["lago_id"], typed, query)
 	},
 	"finalizeInvoice": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Invoice().Finalize(ctx, ids["lago_id"], query)
@@ -267,10 +434,18 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Fee().Get(ctx, ids["lago_id"], query)
 	},
 	"updateFee": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Fee().Update(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*FeeUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Fee().Update(ctx, typed, ids["lago_id"], query)
 	},
 	"patchFee": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Fee().Patch(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*FeeUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Fee().Patch(ctx, typed, ids["lago_id"], query)
 	},
 	"destroyFee": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Fee().Delete(ctx, ids["lago_id"], query)
@@ -279,7 +454,11 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Payment().GetList(ctx, query)
 	},
 	"createPayment": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Payment().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*PaymentCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Payment().Create(ctx, typed, query)
 	},
 	"findPayment": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Payment().Get(ctx, ids["lago_id"], query)
@@ -288,7 +467,11 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.PaymentRequest().GetList(ctx, query)
 	},
 	"createPaymentRequest": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PaymentRequest().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*PaymentRequestCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PaymentRequest().Create(ctx, typed, query)
 	},
 	"findPaymentRequest": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PaymentRequest().Get(ctx, ids["lago_id"], query)
@@ -300,25 +483,45 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.PaymentReceipt().Get(ctx, ids["lago_id"], query)
 	},
 	"resendPaymentReceiptEmail": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return nil, c.PaymentReceipt().ResendEmail(ctx, ids["lago_id"], input, query)
+		typed, err := decodeOperationInput[*ResendEmailInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return nil, c.PaymentReceipt().ResendEmail(ctx, ids["lago_id"], typed, query)
 	},
 	"findAllCreditNotes": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.CreditNote().GetList(ctx, query)
 	},
 	"createCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*CreditNoteCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().Create(ctx, typed, query)
 	},
 	"findCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.CreditNote().Get(ctx, ids["lago_id"], query)
 	},
 	"updateCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().Update(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*CreditNoteUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().Update(ctx, typed, ids["lago_id"], query)
 	},
 	"patchCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().Patch(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*CreditNoteUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().Patch(ctx, typed, ids["lago_id"], query)
 	},
 	"estimateCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().Estimate(ctx, input, query)
+		typed, err := decodeOperationInput[*CreditNoteEstimate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().Estimate(ctx, typed, query)
 	},
 	"downloadPdfCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.CreditNote().DownloadPDF(ctx, ids["lago_id"], query)
@@ -327,19 +530,35 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.CreditNote().DownloadXML(ctx, ids["lago_id"], query)
 	},
 	"resendEmailCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return nil, c.CreditNote().ResendEmail(ctx, ids["lago_id"], input, query)
+		typed, err := decodeOperationInput[*ResendEmailInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return nil, c.CreditNote().ResendEmail(ctx, ids["lago_id"], typed, query)
 	},
 	"voidCreditNote": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.CreditNote().Void(ctx, ids["lago_id"], query)
 	},
 	"postCreditNoteMetadata": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().ReplaceMetadata(ctx, ids["credit_note_id"], input, query)
+		typed, err := decodeOperationInput[map[string]*string](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().ReplaceMetadata(ctx, ids["credit_note_id"], typed, query)
 	},
 	"putCreditNoteMetadata": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().UpdateMetadata(ctx, ids["credit_note_id"], input, query)
+		typed, err := decodeOperationInput[map[string]*string](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().UpdateMetadata(ctx, ids["credit_note_id"], typed, query)
 	},
 	"patchCreditNoteMetadata": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.CreditNote().PatchMetadata(ctx, ids["credit_note_id"], input, query)
+		typed, err := decodeOperationInput[map[string]*string](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.CreditNote().PatchMetadata(ctx, ids["credit_note_id"], typed, query)
 	},
 	"deleteCreditNoteMetadata": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.CreditNote().DeleteMetadata(ctx, ids["credit_note_id"], query)
@@ -351,16 +570,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Customer().GetList(ctx, query)
 	},
 	"createCustomer": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Customer().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*CustomerCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Customer().Create(ctx, typed, query)
 	},
 	"findCustomer": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Customer().Get(ctx, ids["external_id"], query)
 	},
 	"updateCustomer": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Customer().Update(ctx, input, ids["external_id"], query)
+		typed, err := decodeOperationInput[*CustomerUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Customer().Update(ctx, typed, ids["external_id"], query)
 	},
 	"patchCustomer": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Customer().Patch(ctx, input, ids["external_id"], query)
+		typed, err := decodeOperationInput[*CustomerUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Customer().Patch(ctx, typed, ids["external_id"], query)
 	},
 	"destroyCustomer": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.Customer().Delete(ctx, ids["external_id"], query)
@@ -393,37 +624,65 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Organization().Get(ctx, query)
 	},
 	"updateOrganization": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Organization().Update(ctx, input, query)
+		typed, err := decodeOperationInput[*OrganizationUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Organization().Update(ctx, typed, query)
 	},
 	"findAllBillingEntities": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.BillingEntity().GetList(ctx, query)
 	},
 	"createBillingEntity": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillingEntity().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*BillingEntityCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillingEntity().Create(ctx, typed, query)
 	},
 	"findBillingEntity": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.BillingEntity().Get(ctx, ids["code"], query)
 	},
 	"updateBillingEntity": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillingEntity().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*BillingEntityUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillingEntity().Update(ctx, typed, ids["code"], query)
 	},
 	"patchBillingEntity": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillingEntity().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*BillingEntityUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillingEntity().Patch(ctx, typed, ids["code"], query)
 	},
 	"findAllBillableMetrics": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.BillableMetric().GetList(ctx, query)
 	},
 	"createBillableMetric": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillableMetric().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*BillableMetricCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillableMetric().Create(ctx, typed, query)
 	},
 	"findBillableMetric": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.BillableMetric().Get(ctx, ids["code"], query)
 	},
 	"updateBillableMetric": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillableMetric().Update(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*BillableMetricUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillableMetric().Update(ctx, typed, ids["code"], query)
 	},
 	"patchBillableMetric": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.BillableMetric().Patch(ctx, input, ids["code"], query)
+		typed, err := decodeOperationInput[*BillableMetricUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.BillableMetric().Patch(ctx, typed, ids["code"], query)
 	},
 	"destroyBillableMetric": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.BillableMetric().Delete(ctx, ids["code"], query)
@@ -432,10 +691,18 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.Event().GetList(ctx, query)
 	},
 	"createEvent": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Event().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*EventCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Event().Create(ctx, typed, query)
 	},
 	"createEventsBatch": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.Event().CreateBatch(ctx, input, query)
+		typed, err := decodeOperationInput[[]EventInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.Event().CreateBatch(ctx, typed, query)
 	},
 	"findAllActivityLogs": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ActivityLog().GetList(ctx, query)
@@ -459,16 +726,28 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 		return c.WebhookEndpoint().GetList(ctx, query)
 	},
 	"createWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.WebhookEndpoint().Create(ctx, input, query)
+		typed, err := decodeOperationInput[*WebhookEndpointCreate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.WebhookEndpoint().Create(ctx, typed, query)
 	},
 	"findWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.WebhookEndpoint().Get(ctx, ids["lago_id"], query)
 	},
 	"updateWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.WebhookEndpoint().Update(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*WebhookEndpointUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.WebhookEndpoint().Update(ctx, typed, ids["lago_id"], query)
 	},
 	"patchWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.WebhookEndpoint().Patch(ctx, input, ids["lago_id"], query)
+		typed, err := decodeOperationInput[*WebhookEndpointUpdate](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.WebhookEndpoint().Patch(ctx, typed, ids["lago_id"], query)
 	},
 	"destroyWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.WebhookEndpoint().Delete(ctx, ids["lago_id"], query)
@@ -664,4 +943,14 @@ var schemaFactories = map[string]func() any{
 	"WebhookEndpointCreateInput":         func() any { return new(WebhookEndpointCreateInput) },
 	"WebhookEndpoint":                    func() any { return new(WebhookEndpoint) },
 	"WebhookEndpointUpdateInput":         func() any { return new(WebhookEndpointUpdateInput) },
+}
+
+func decodeOperationInput[T any](input any) (T, error) {
+	var result T
+	data, err := json.Marshal(input)
+	if err != nil {
+		return result, err
+	}
+	err = json.Unmarshal(data, &result)
+	return result, err
 }

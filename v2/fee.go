@@ -25,7 +25,7 @@ func (r *FeeService) Get(ctx context.Context, lagoID string, options ...Query) (
 }
 
 // Update calls PUT /fees/{lago_id}.
-func (r *FeeService) Update(ctx context.Context, input any, lagoID string, options ...Query) (*FeeObject, error) {
+func (r *FeeService) Update(ctx context.Context, input *FeeUpdate, lagoID string, options ...Query) (*FeeObject, error) {
 	var result Fee
 	if err := r.client.request(ctx, "PUT", "/fees/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"fee": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *FeeService) Update(ctx context.Context, input any, lagoID string, optio
 }
 
 // Patch calls PATCH /fees/{lago_id}.
-func (r *FeeService) Patch(ctx context.Context, input any, lagoID string, options ...Query) (*FeeObject, error) {
+func (r *FeeService) Patch(ctx context.Context, input *FeeUpdate, lagoID string, options ...Query) (*FeeObject, error) {
 	var result Fee
 	if err := r.client.request(ctx, "PATCH", "/fees/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"fee": input}, &result); err != nil {
 		return nil, err

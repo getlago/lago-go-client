@@ -16,7 +16,7 @@ func (r *TaxService) GetList(ctx context.Context, options ...Query) (*TaxesPagin
 }
 
 // Create calls POST /taxes.
-func (r *TaxService) Create(ctx context.Context, input any, options ...Query) (*TaxObject, error) {
+func (r *TaxService) Create(ctx context.Context, input *TaxCreate, options ...Query) (*TaxObject, error) {
 	var result Tax
 	if err := r.client.request(ctx, "POST", "/taxes", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"tax": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *TaxService) Get(ctx context.Context, code string, options ...Query) (*T
 }
 
 // Update calls PUT /taxes/{code}.
-func (r *TaxService) Update(ctx context.Context, input any, code string, options ...Query) (*TaxObject, error) {
+func (r *TaxService) Update(ctx context.Context, input *TaxUpdate, code string, options ...Query) (*TaxObject, error) {
 	var result Tax
 	if err := r.client.request(ctx, "PUT", "/taxes/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"tax": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *TaxService) Update(ctx context.Context, input any, code string, options
 }
 
 // Patch calls PATCH /taxes/{code}.
-func (r *TaxService) Patch(ctx context.Context, input any, code string, options ...Query) (*TaxObject, error) {
+func (r *TaxService) Patch(ctx context.Context, input *TaxUpdate, code string, options ...Query) (*TaxObject, error) {
 	var result Tax
 	if err := r.client.request(ctx, "PATCH", "/taxes/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), map[string]any{"tax": input}, &result); err != nil {
 		return nil, err

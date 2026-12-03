@@ -16,7 +16,7 @@ func (r *EventService) GetList(ctx context.Context, options ...Query) (*EventsPa
 }
 
 // Create calls POST /events.
-func (r *EventService) Create(ctx context.Context, input any, options ...Query) (*EventObject, error) {
+func (r *EventService) Create(ctx context.Context, input *EventCreate, options ...Query) (*EventObject, error) {
 	var result Event
 	if err := r.client.request(ctx, "POST", "/events", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"event": input}, &result); err != nil {
 		return nil, err
@@ -25,7 +25,7 @@ func (r *EventService) Create(ctx context.Context, input any, options ...Query) 
 }
 
 // CreateBatch calls POST /events/batch.
-func (r *EventService) CreateBatch(ctx context.Context, input any, options ...Query) ([]EventObject, error) {
+func (r *EventService) CreateBatch(ctx context.Context, input []EventInput, options ...Query) ([]EventObject, error) {
 	var result EventsCollection
 	if err := r.client.request(ctx, "POST", "/events/batch", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"events": input}, &result); err != nil {
 		return nil, err

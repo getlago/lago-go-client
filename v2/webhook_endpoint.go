@@ -16,7 +16,7 @@ func (r *WebhookEndpointService) GetList(ctx context.Context, options ...Query) 
 }
 
 // Create calls POST /webhook_endpoints.
-func (r *WebhookEndpointService) Create(ctx context.Context, input any, options ...Query) (*WebhookEndpointObject, error) {
+func (r *WebhookEndpointService) Create(ctx context.Context, input *WebhookEndpointCreate, options ...Query) (*WebhookEndpointObject, error) {
 	var result WebhookEndpoint
 	if err := r.client.request(ctx, "POST", "/webhook_endpoints", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"webhook_endpoint": input}, &result); err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *WebhookEndpointService) Get(ctx context.Context, lagoID string, options
 }
 
 // Update calls PUT /webhook_endpoints/{lago_id}.
-func (r *WebhookEndpointService) Update(ctx context.Context, input any, lagoID string, options ...Query) (*WebhookEndpointObject, error) {
+func (r *WebhookEndpointService) Update(ctx context.Context, input *WebhookEndpointUpdate, lagoID string, options ...Query) (*WebhookEndpointObject, error) {
 	var result WebhookEndpoint
 	if err := r.client.request(ctx, "PUT", "/webhook_endpoints/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"webhook_endpoint": input}, &result); err != nil {
 		return nil, err
@@ -43,7 +43,7 @@ func (r *WebhookEndpointService) Update(ctx context.Context, input any, lagoID s
 }
 
 // Patch calls PATCH /webhook_endpoints/{lago_id}.
-func (r *WebhookEndpointService) Patch(ctx context.Context, input any, lagoID string, options ...Query) (*WebhookEndpointObject, error) {
+func (r *WebhookEndpointService) Patch(ctx context.Context, input *WebhookEndpointUpdate, lagoID string, options ...Query) (*WebhookEndpointObject, error) {
 	var result WebhookEndpoint
 	if err := r.client.request(ctx, "PATCH", "/webhook_endpoints/{lago_id}", r.identifiers(map[string]string{"lago_id": lagoID}), mergeQuery(options), map[string]any{"webhook_endpoint": input}, &result); err != nil {
 		return nil, err
