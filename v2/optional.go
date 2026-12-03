@@ -36,3 +36,10 @@ func (o *Optional[T]) UnmarshalJSON(data []byte) error {
 	*o = Optional[T]{value: value, set: true, null: null}
 	return nil
 }
+
+func (o Optional[T]) queryValue() any {
+	if !o.set || o.null {
+		return nil
+	}
+	return o.value
+}

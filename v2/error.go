@@ -47,3 +47,15 @@ type RateLimitError struct {
 
 func (e *RateLimitError) Error() string { return e.APIError.Error() }
 func (e *RateLimitError) Unwrap() error { return e.APIError }
+
+// ResponseDecodeError indicates that a successful response could not be decoded.
+// HTTP context is retained in APIError and the original error is available through errors.Unwrap.
+type ResponseDecodeError struct {
+	*APIError
+	Err error
+}
+
+func (e *ResponseDecodeError) Error() string {
+	return fmt.Sprintf("decode API v2 response (HTTP %d): %v", e.HTTPStatusCode, e.Err)
+}
+func (e *ResponseDecodeError) Unwrap() error { return e.Err }

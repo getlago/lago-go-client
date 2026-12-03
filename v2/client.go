@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"reflect"
 	"regexp"
 	"strings"
 	"time"
@@ -129,14 +130,46 @@ func (c *Client) request(ctx context.Context, method, path string, identifiers m
 		if response.StatusCode < 200 || response.StatusCode >= 300 {
 			return newAPIError(response, requestURL, data)
 		}
-		if len(bytes.TrimSpace(data)) == 0 || result == nil {
+		if result == nil {
 			return nil
 		}
+		if len(bytes.TrimSpace(data)) == 0 {
+			if response.StatusCode == http.StatusAccepted && (strings.HasSuffix(path, "/download_pdf") || strings.HasSuffix(path, "/download_xml")) {
+				return nil
+			}
+			return &ResponseDecodeError{APIError: newAPIError(response, requestURL, data), Err: fmt.Errorf("expected a response body")}
+		}
 		if err := decodeJSON(data, result); err != nil {
-			return fmt.Errorf("decode API v2 response: %w", err)
+			return &ResponseDecodeError{APIError: newAPIError(response, requestURL, data), Err: err}
+		}
+		if err := validateResponseRoots(data, result); err != nil {
+			return &ResponseDecodeError{APIError: newAPIError(response, requestURL, data), Err: err}
 		}
 		return nil
 	}
+}
+
+func validateResponseRoots(data []byte, result any) error {
+	typ := reflect.TypeOf(result)
+	if typ.Kind() != reflect.Pointer || typ.Elem().Kind() != reflect.Struct {
+		return nil
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	for i := 0; i < typ.Elem().NumField(); i++ {
+		tag := typ.Elem().Field(i).Tag.Get("json")
+		parts := strings.Split(tag, ",")
+		if tag == "" || parts[0] == "-" || len(parts) > 1 {
+			continue
+		}
+		raw, ok := fields[parts[0]]
+		if !ok || bytes.Equal(bytes.TrimSpace(raw), []byte("null")) {
+			return fmt.Errorf("missing response field %s", parts[0])
+		}
+	}
+	return nil
 }
 
 func (c *Client) emitRateLimitInfo(response *http.Response, method, requestURL string) {

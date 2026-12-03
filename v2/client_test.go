@@ -128,7 +128,7 @@ func TestNonJSONErrorAndEmptySuccess(t *testing.T) {
 	if !errors.As(err, &apiError) || string(apiError.Body) != "Bad gateway" || apiError.HTTPStatusCode != 502 {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if err := client.request(context.Background(), "POST", "/empty", nil, nil, nil, new(any)); err != nil {
+	if err := client.request(context.Background(), "POST", "/empty", nil, nil, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -216,5 +216,40 @@ func TestAdditionalProperties(t *testing.T) {
 	}
 	if _, err := decodeAdditional([]byte(`{"name":"example","removed":null}`), &value, "removed"); err == nil {
 		t.Fatal("forbidden property accepted")
+	}
+}
+
+func TestResponseDecodeErrorsRetainContext(t *testing.T) {
+	for _, body := range []string{"", "null", `{}`, `{"item":null}`, `{"items":[]}`, `not JSON`} {
+		t.Run(body, func(t *testing.T) {
+			calls := 0
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				calls++
+				w.Header().Set("X-Request-ID", "request-1")
+				_, _ = io.WriteString(w, body)
+			}))
+			defer server.Close()
+			var result struct {
+				Item *struct{ Code string } `json:"item"`
+			}
+			err := New().SetBaseURL(server.URL).request(context.Background(), "POST", "/items", nil, nil, nil, &result)
+			var decodeError *ResponseDecodeError
+			if !errors.As(err, &decodeError) || decodeError.HTTPStatusCode != 200 || string(decodeError.Body) != body || decodeError.Headers.Get("X-Request-ID") != "request-1" || errors.Unwrap(err) == nil || calls != 1 {
+				t.Fatalf("unexpected response: %v", err)
+			}
+		})
+	}
+}
+func TestQueriesSupportTimestampsAndOptionalValues(t *testing.T) {
+	instant := time.Date(2026, 1, 1, 0, 0, 0, 123456000, time.UTC)
+	values, err := (Query{"created_at_from": instant, "flag": Value(false), "skip": Null[string](), "unset": Optional[string]{}, "nested": map[string]any{"code": Value("z")}}).values()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if values.Get("created_at_from") != "2026-01-01T00:00:00.123456Z" || values.Get("flag") != "false" || values.Has("skip") || values.Has("unset") || values.Get("nested[code]") != "z" {
+		t.Fatalf("unexpected query: %v", values)
+	}
+	if _, err := (Query{"bad": struct{ Name string }{"x"}}).values(); err == nil {
+		t.Fatal("unsupported struct accepted")
 	}
 }
