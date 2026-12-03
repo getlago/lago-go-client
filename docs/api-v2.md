@@ -1,14 +1,14 @@
 # API v2 (beta)
 
-The Go client supports all 156 operations in the [v2 OpenAPI specification at commit
-`a63d2a8`](https://github.com/getlago/lago-openapi/blob/a63d2a81b6302d2539b64acec9dc94b1f57e1af0/openapi-v2.yaml).
+The Go client supports all 210 operations in the [v2 OpenAPI specification at commit
+`7991669`](https://github.com/getlago/lago-openapi/blob/7991669dbcb1b97b6fa841b1e8114efe97d0a9b3/openapi-lagov2.yaml).
 
 ## Configure the client
 
 Import the v2 package from the existing Go module:
 
 ```go
-import lagov2 "github.com/getlago/lago-go-client/v2"
+import lagov2 "github.com/getlago/lago-go-client/apiv2"
 
 client := lagov2.New().SetApiKey("your-api-key")
 euClient := lagov2.New().SetApiKey("your-api-key").SetBaseURL("https://api.eu.getlago.com")
@@ -185,10 +185,45 @@ Resource accessors include `Tax`, `ProductCategory`, `Product`, `ProductFilter`,
 `BillingEntity`, `BillableMetric`, `Event`, `ActivityLog`, `APILog`, `SecurityLog`, and `WebhookEndpoint`.
 `CatalogPlan` is an alias for `Plan`.
 
-The resource files under `v2/` define all supported methods and their signatures.
+The resource files under `apiv2/` define all supported methods and their signatures.
 Only operations present in the pinned v2 specification are exposed.
 
 ## Tests
 
 Run the existing mocked test suite with `go test ./...`. The v2 tests use local mock HTTP servers
-and cover every documented operation and all 188 schema samples.
+and cover every documented operation and all 241 schema samples.
+
+## Features, entitlements, wallets, and alerts
+
+```go
+_, err := client.Feature().Get(ctx, "analytics", lagov2.Query{"expands": []string{"privileges"}})
+_, err = client.FeaturePrivilege("analytics").GetList(ctx)
+_, err = client.PlanEntitlement("standard").Replace(ctx, &lagov2.EntitlementsUpdateInput{
+    Entitlements: map[string]map[string]any{"analytics": {"seats": 10}},
+})
+_, err = client.ContractEntitlement("contract-123").Update(ctx, &lagov2.EntitlementsUpdateInput{
+    Entitlements: map[string]map[string]any{"analytics": {"seats": 20}},
+}, lagov2.Query{"contract_code": "annual"})
+_, err = client.ContractWalletTransaction("contract-123", "prepaid").GetList(ctx,
+    lagov2.Query{"contract_code": "annual"})
+```
+
+Entitlement changes take the full `EntitlementsUpdateInput` envelope. Wallet create and update methods take resource attributes, like other resources.
+
+Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
+Wallet operations require catalog wallets to be enabled for the organization.
+Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
+Privilege, entitlement, and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, and contract-alert lists use cursor pagination.
+
+Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
+Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
+
+## Typed inputs and response errors
+
+Methods take typed resource attributes, such as `*TaxUpdate`, and add the request root once.
+Pass the full typed envelope only for operations such as `EntitlementsUpdateInput` that expose it explicitly.
+
+`ResponseDecodeError` retains the HTTP status, URL, headers, raw body, and parsing error.
+Missing response roots and unexpected empty responses return this error. Pending document downloads (HTTP 202) return `nil` without an error.
+Query values support RFC 3339 `time.Time` values and `Optional` values; unset and null query values are omitted. Unsupported struct values return an error.
+The package is named `apiv2` to keep its import path distinct from a future v2 Go module.

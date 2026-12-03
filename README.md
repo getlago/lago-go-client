@@ -61,7 +61,7 @@ For detailed usage, refer to the [lago API reference](https://doc.getlago.com/ap
 Use the separate v2 package for native API v2 endpoints:
 
 ```go
-import lagov2 "github.com/getlago/lago-go-client/v2"
+import lagov2 "github.com/getlago/lago-go-client/apiv2"
 
 client := lagov2.New().SetApiKey("your-api-key")
 page, err := client.Customer().GetList(ctx, lagov2.Query{"limit": 20})
