@@ -1,0 +1,23 @@
+{
+  "contract": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "external_id": "contract-123",
+    "code": "annual",
+    "lago_customer_id": "2a901a90-1a90-1a90-1a90-1a901a901a90",
+    "external_customer_id": "customer-123",
+    "name": "Annual contract",
+    "plan_code": "standard",
+    "status": "active",
+    "consolidate_invoice": false,
+    "purchase_order_number": null,
+    "billing_anchor_date": null,
+    "effective_billing_anchor_date": "2026-01-01",
+    "skip_invoice_custom_sections": false,
+    "started_at": "2026-01-01T00:00:00.123456Z",
+    "ended_at": null,
+    "terminated_at": null,
+    "canceled_at": null,
+    "created_at": "2026-01-01T00:00:00.123456Z",
+    "updated_at": "2026-01-01T00:00:00.123456Z"
+  }
+}

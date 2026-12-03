@@ -1,0 +1,30 @@
+{
+  "webhook_endpoints": [
+    {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "name": "Existing JWT endpoint",
+      "webhook_url": "https://billing.example/jwt",
+      "signature_algo": "jwt",
+      "event_types": [
+        "plan_entitlement.created",
+        "plan_entitlement.updated",
+        "plan_entitlement.deleted",
+        "contract_entitlement.created",
+        "contract_entitlement.updated",
+        "contract_entitlement.deleted"
+      ],
+      "created_at": "2026-01-01T00:00:00.123456Z",
+      "updated_at": "2026-01-01T00:00:00.123456Z"
+    },
+    {
+      "lago_id": "2a901a90-1a90-1a90-1a90-1a901a901a90",
+      "name": "Existing HMAC endpoint",
+      "webhook_url": "https://billing.example/hmac",
+      "signature_algo": "hmac",
+      "event_types": null,
+      "created_at": "2026-01-01T00:00:00.123456Z",
+      "updated_at": "2026-01-01T00:00:00.123456Z"
+    }
+  ],
+  "meta": {"next_cursor": null, "prev_cursor": null}
+}
