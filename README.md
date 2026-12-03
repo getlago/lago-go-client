@@ -56,6 +56,19 @@ func main() {
 
 For detailed usage, refer to the [lago API reference](https://doc.getlago.com/api-reference/intro).
 
+### API v2 (beta)
+
+Configure the separate API v2 client:
+
+```go
+import lagov2 "github.com/getlago/lago-go-client/v2"
+
+client := lagov2.New().SetApiKey("your-api-key")
+```
+
+The existing root package continues to use API v1.
+See the [API v2 guide](docs/api-v2.md) for configuration, errors, and retries.
+
 ### Standard Webhooks
 
 Webhook endpoints created with `SignatureAlgo: lago.StandardWebhooks` sign their messages with [Standard Webhooks](https://www.standardwebhooks.com). These messages are verified with the official Standard Webhooks library for Go and the endpoint's signing key from `SigningKeys`.
