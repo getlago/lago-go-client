@@ -1,4 +1,4 @@
-// Code generated from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0; DO NOT EDIT.
+// Code generated from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3; DO NOT EDIT.
 
 package v2
 
@@ -752,197 +752,412 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 	"destroyWebhookEndpoint": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.WebhookEndpoint().Delete(ctx, ids["lago_id"], query)
 	},
+	"findAllFeatures": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().GetList(ctx, query)
+	},
+	"createFeature": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().Create(ctx, input, query)
+	},
+	"findFeature": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().Get(ctx, ids["code"], query)
+	},
+	"updateFeature": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().Update(ctx, input, ids["code"], query)
+	},
+	"patchFeature": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().Patch(ctx, input, ids["code"], query)
+	},
+	"destroyFeature": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.Feature().Delete(ctx, ids["code"], query)
+	},
+	"findAllFeaturePrivileges": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).GetList(ctx, query)
+	},
+	"createFeaturePrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).Create(ctx, input, query)
+	},
+	"findFeaturePrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).Get(ctx, ids["code"], query)
+	},
+	"updateFeaturePrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchFeaturePrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyFeaturePrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.FeaturePrivilege(ids["feature_code"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllPlanWallets": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).GetList(ctx, query)
+	},
+	"createPlanWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).Create(ctx, input, query)
+	},
+	"findPlanWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).Get(ctx, ids["code"], query)
+	},
+	"updatePlanWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchPlanWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyPlanWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWallet(ids["plan_code"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllContractWallets": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).GetList(ctx, query)
+	},
+	"createContractWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).Create(ctx, input, query)
+	},
+	"findContractWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).Get(ctx, ids["code"], query)
+	},
+	"updateContractWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchContractWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyContractWallet": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWallet(ids["contract_external_id"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllContractWalletTransactions": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletTransaction(ids["contract_external_id"], ids["wallet_code"]).GetList(ctx, query)
+	},
+	"findContractWalletTransaction": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletTransaction(ids["contract_external_id"], ids["wallet_code"]).Get(ctx, ids["id"], query)
+	},
+	"findAllPlanWalletAlerts": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).GetList(ctx, query)
+	},
+	"createPlanWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).Create(ctx, input, query)
+	},
+	"findPlanWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).Get(ctx, ids["code"], query)
+	},
+	"updatePlanWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchPlanWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyPlanWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanWalletAlert(ids["plan_code"], ids["wallet_code"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllContractWalletAlerts": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).GetList(ctx, query)
+	},
+	"createContractWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).Create(ctx, input, query)
+	},
+	"findContractWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).Get(ctx, ids["code"], query)
+	},
+	"updateContractWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchContractWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyContractWalletAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractWalletAlert(ids["contract_external_id"], ids["wallet_code"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllContractAlerts": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).GetList(ctx, query)
+	},
+	"createContractAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).Create(ctx, input, query)
+	},
+	"findContractAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).Get(ctx, ids["code"], query)
+	},
+	"updateContractAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).Update(ctx, input, ids["code"], query)
+	},
+	"patchContractAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).Patch(ctx, input, ids["code"], query)
+	},
+	"destroyContractAlert": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractAlert(ids["contract_external_id"]).Delete(ctx, ids["code"], query)
+	},
+	"findAllPlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).GetList(ctx, query)
+	},
+	"replacePlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).Replace(ctx, input, query)
+	},
+	"updatePlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).Update(ctx, input, query)
+	},
+	"findPlanEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).Get(ctx, ids["code"], query)
+	},
+	"destroyPlanEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).Delete(ctx, ids["code"], query)
+	},
+	"destroyPlanEntitlementPrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).DeletePrivilege(ctx, ids["code"], ids["privilege_code"], query)
+	},
+	"findAllContractEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).GetList(ctx, query)
+	},
+	"updateContractEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).Update(ctx, input, query)
+	},
+	"destroyContractEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).Delete(ctx, ids["code"], query)
+	},
+	"destroyContractEntitlementPrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).DeletePrivilege(ctx, ids["code"], ids["privilege_code"], query)
+	},
 }
 
 var schemaFactories = map[string]func() any{
-	"TaxObject":                          func() any { return new(TaxObject) },
-	"CursorPaginationMeta":               func() any { return new(CursorPaginationMeta) },
-	"TaxesPaginated":                     func() any { return new(TaxesPaginated) },
-	"ApiError":                           func() any { return new(ErrorBody) },
-	"TaxBaseInput":                       func() any { return new(TaxBaseInput) },
-	"TaxCreateInput":                     func() any { return new(TaxCreateInput) },
-	"Tax":                                func() any { return new(Tax) },
-	"TaxUpdateInput":                     func() any { return new(TaxUpdateInput) },
-	"ProductCategoryObject":              func() any { return new(ProductCategoryObject) },
-	"ProductCategoriesPaginated":         func() any { return new(ProductCategoriesPaginated) },
-	"ProductCategoryBaseInput":           func() any { return new(ProductCategoryBaseInput) },
-	"ProductCategoryCreateInput":         func() any { return new(ProductCategoryCreateInput) },
-	"ProductCategory":                    func() any { return new(ProductCategory) },
-	"ProductCategoryUpdateInput":         func() any { return new(ProductCategoryUpdateInput) },
-	"BillableMetricObject":               func() any { return new(BillableMetricObject) },
-	"ProductObject":                      func() any { return new(ProductObject) },
-	"ProductsPaginated":                  func() any { return new(ProductsPaginated) },
-	"ProductBaseInput":                   func() any { return new(ProductBaseInput) },
-	"ProductCreateInput":                 func() any { return new(ProductCreateInput) },
-	"Product":                            func() any { return new(Product) },
-	"ProductUpdateInput":                 func() any { return new(ProductUpdateInput) },
-	"ProductFilterValueObject":           func() any { return new(ProductFilterValueObject) },
-	"ProductFilterObject":                func() any { return new(ProductFilterObject) },
-	"ProductFiltersPaginated":            func() any { return new(ProductFiltersPaginated) },
-	"ProductFilterValueInput":            func() any { return new(ProductFilterValueInput) },
-	"ProductFilterBaseInput":             func() any { return new(ProductFilterBaseInput) },
-	"ProductFilterCreateInput":           func() any { return new(ProductFilterCreateInput) },
-	"ProductFilter":                      func() any { return new(ProductFilter) },
-	"ProductFilterUpdateInput":           func() any { return new(ProductFilterUpdateInput) },
-	"RateTierObject":                     func() any { return new(RateTierObject) },
-	"RatePropertiesObject":               func() any { return new(RatePropertiesObject) },
-	"RateCardRateObject":                 func() any { return new(RateCardRateObject) },
-	"RateCardObject":                     func() any { return new(RateCardObject) },
-	"RateCardsPaginated":                 func() any { return new(RateCardsPaginated) },
-	"RateTierInput":                      func() any { return new(RateTierInput) },
-	"RatePropertiesInput":                func() any { return new(RatePropertiesInput) },
-	"RateCardRateBaseInput":              func() any { return new(RateCardRateBaseInput) },
-	"RateCardBaseInput":                  func() any { return new(RateCardBaseInput) },
-	"RateCardCreateInput":                func() any { return new(RateCardCreateInput) },
-	"RateCard":                           func() any { return new(RateCard) },
-	"RateCardUpdateInput":                func() any { return new(RateCardUpdateInput) },
-	"RateCardRatesCollection":            func() any { return new(RateCardRatesCollection) },
-	"RateCardRateCreateInput":            func() any { return new(RateCardRateCreateInput) },
-	"RateCardRate":                       func() any { return new(RateCardRate) },
-	"RateCardRateUpdateInput":            func() any { return new(RateCardRateUpdateInput) },
-	"CatalogPlanObject":                  func() any { return new(CatalogPlanObject) },
-	"CatalogPlansPaginated":              func() any { return new(CatalogPlansPaginated) },
-	"CatalogPlanBaseInput":               func() any { return new(CatalogPlanBaseInput) },
-	"CatalogPlanCreateInput":             func() any { return new(CatalogPlanCreateInput) },
-	"CatalogPlan":                        func() any { return new(CatalogPlan) },
-	"CatalogPlanUpdateInput":             func() any { return new(CatalogPlanUpdateInput) },
-	"PlanAppliedRateCardObject":          func() any { return new(PlanAppliedRateCardObject) },
-	"PlanAppliedRateCardsPaginated":      func() any { return new(PlanAppliedRateCardsPaginated) },
-	"RateOverrideInput":                  func() any { return new(RateOverrideInput) },
-	"RatePhaseBaseInput":                 func() any { return new(RatePhaseBaseInput) },
-	"PlanAppliedRateCardBaseInput":       func() any { return new(PlanAppliedRateCardBaseInput) },
-	"PlanAppliedRateCardCreateInput":     func() any { return new(PlanAppliedRateCardCreateInput) },
-	"PlanAppliedRateCard":                func() any { return new(PlanAppliedRateCard) },
-	"PlanAppliedRateCardUpdateInput":     func() any { return new(PlanAppliedRateCardUpdateInput) },
-	"RateOverrideObject":                 func() any { return new(RateOverrideObject) },
-	"RatePhaseObject":                    func() any { return new(RatePhaseObject) },
-	"PlanRatePhasesCollection":           func() any { return new(PlanRatePhasesCollection) },
-	"RatePhaseCreateInput":               func() any { return new(RatePhaseCreateInput) },
-	"PlanRatePhase":                      func() any { return new(PlanRatePhase) },
-	"RatePhaseUpdateInput":               func() any { return new(RatePhaseUpdateInput) },
-	"ContractAppliedRateCardObject":      func() any { return new(ContractAppliedRateCardObject) },
-	"ContractAppliedRateCardsPaginated":  func() any { return new(ContractAppliedRateCardsPaginated) },
-	"ContractAppliedRateCardBaseInput":   func() any { return new(ContractAppliedRateCardBaseInput) },
-	"ContractAppliedRateCardCreateInput": func() any { return new(ContractAppliedRateCardCreateInput) },
-	"ContractAppliedRateCard":            func() any { return new(ContractAppliedRateCard) },
-	"ContractAppliedRateCardUpdateInput": func() any { return new(ContractAppliedRateCardUpdateInput) },
-	"ContractRatePhasesCollection":       func() any { return new(ContractRatePhasesCollection) },
-	"ContractRatePhase":                  func() any { return new(ContractRatePhase) },
-	"CustomerObject":                     func() any { return new(CustomerObject) },
-	"InvoiceCustomSectionObject":         func() any { return new(InvoiceCustomSectionObject) },
-	"ContractObject":                     func() any { return new(ContractObject) },
-	"ContractsPaginated":                 func() any { return new(ContractsPaginated) },
-	"ContractBaseInput":                  func() any { return new(ContractBaseInput) },
-	"ContractCreateInput":                func() any { return new(ContractCreateInput) },
-	"Contract":                           func() any { return new(Contract) },
-	"ContractUpdateInput":                func() any { return new(ContractUpdateInput) },
-	"RateCardUsageObject":                func() any { return new(RateCardUsageObject) },
-	"ContractUsageObject":                func() any { return new(ContractUsageObject) },
-	"ContractUsage":                      func() any { return new(ContractUsage) },
-	"FeePricingUnitDetailsObject":        func() any { return new(FeePricingUnitDetailsObject) },
-	"FeeAppliedTaxObject":                func() any { return new(FeeAppliedTaxObject) },
-	"InvoiceObject":                      func() any { return new(InvoiceObject) },
-	"FeeObject":                          func() any { return new(FeeObject) },
-	"InvoiceAppliedTaxObject":            func() any { return new(InvoiceAppliedTaxObject) },
-	"AppliedInvoiceCustomSectionObject":  func() any { return new(AppliedInvoiceCustomSectionObject) },
-	"ErrorDetailObject":                  func() any { return new(ErrorDetailObject) },
-	"InvoicesPaginated":                  func() any { return new(InvoicesPaginated) },
-	"Invoice":                            func() any { return new(Invoice) },
-	"InvoiceBaseInput":                   func() any { return new(InvoiceBaseInput) },
-	"InvoiceUpdateInput":                 func() any { return new(InvoiceUpdateInput) },
-	"FeesPaginated":                      func() any { return new(FeesPaginated) },
-	"Fee":                                func() any { return new(Fee) },
-	"FeeBaseInput":                       func() any { return new(FeeBaseInput) },
-	"FeeUpdateInput":                     func() any { return new(FeeUpdateInput) },
-	"VoidInvoiceInput":                   func() any { return new(VoidInvoiceInput) },
-	"ResendEmailInput":                   func() any { return new(ResendEmailInput) },
-	"PaymentMethodSelectionInput":        func() any { return new(PaymentMethodSelectionInput) },
-	"RetryInvoicePaymentInput":           func() any { return new(RetryInvoicePaymentInput) },
-	"InvoicePaymentUrlObject":            func() any { return new(InvoicePaymentURLObject) },
-	"InvoicePaymentUrl":                  func() any { return new(InvoicePaymentURL) },
-	"PaymentObject":                      func() any { return new(PaymentObject) },
-	"PaymentsPaginated":                  func() any { return new(PaymentsPaginated) },
-	"PaymentBaseInput":                   func() any { return new(PaymentBaseInput) },
-	"PaymentCreateInput":                 func() any { return new(PaymentCreateInput) },
-	"Payment":                            func() any { return new(Payment) },
-	"PaymentRequestObject":               func() any { return new(PaymentRequestObject) },
-	"PaymentRequestsPaginated":           func() any { return new(PaymentRequestsPaginated) },
-	"PaymentRequestBaseInput":            func() any { return new(PaymentRequestBaseInput) },
-	"PaymentRequestCreateInput":          func() any { return new(PaymentRequestCreateInput) },
-	"PaymentRequest":                     func() any { return new(PaymentRequest) },
-	"PaymentReceiptObject":               func() any { return new(PaymentReceiptObject) },
-	"PaymentReceiptsPaginated":           func() any { return new(PaymentReceiptsPaginated) },
-	"PaymentReceipt":                     func() any { return new(PaymentReceipt) },
-	"CreditNoteItemObject":               func() any { return new(CreditNoteItemObject) },
-	"CreditNoteAppliedTaxObject":         func() any { return new(CreditNoteAppliedTaxObject) },
-	"CreditNoteErrorDetailObject":        func() any { return new(CreditNoteErrorDetailObject) },
-	"CreditNoteObject":                   func() any { return new(CreditNoteObject) },
-	"CreditNotesPaginated":               func() any { return new(CreditNotesPaginated) },
-	"CreditNoteItemInput":                func() any { return new(CreditNoteItemInput) },
-	"CreditNoteBaseInput":                func() any { return new(CreditNoteBaseInput) },
-	"CreditNoteCreateInput":              func() any { return new(CreditNoteCreateInput) },
-	"CreditNote":                         func() any { return new(CreditNote) },
-	"CreditNoteUpdateInput":              func() any { return new(CreditNoteUpdateInput) },
-	"CreditNoteEstimateInput":            func() any { return new(CreditNoteEstimateInput) },
-	"EstimatedCreditNoteObject":          func() any { return new(EstimatedCreditNoteObject) },
-	"EstimatedCreditNote":                func() any { return new(EstimatedCreditNote) },
-	"MetadataInput":                      func() any { return new(MetadataInput) },
-	"Metadata":                           func() any { return new(Metadata) },
-	"ShippingAddressObject":              func() any { return new(ShippingAddressObject) },
-	"CustomerMetadataObject":             func() any { return new(CustomerMetadataObject) },
-	"IntegrationCustomerObject":          func() any { return new(IntegrationCustomerObject) },
-	"CustomerEndpointObject":             func() any { return new(CustomerEndpointObject) },
-	"CustomersPaginated":                 func() any { return new(CustomersPaginated) },
-	"ShippingAddressInput":               func() any { return new(ShippingAddressInput) },
-	"CustomerBaseInput":                  func() any { return new(CustomerBaseInput) },
-	"CustomerCreateInput":                func() any { return new(CustomerCreateInput) },
-	"Customer":                           func() any { return new(Customer) },
-	"CustomerUpdateInput":                func() any { return new(CustomerUpdateInput) },
-	"OrganizationObject":                 func() any { return new(OrganizationObject) },
-	"Organization":                       func() any { return new(Organization) },
-	"OrganizationUpdateInput":            func() any { return new(OrganizationUpdateInput) },
-	"BillingEntityObject":                func() any { return new(BillingEntityObject) },
-	"BillingEntitiesPaginated":           func() any { return new(BillingEntitiesPaginated) },
-	"BillingEntityBaseInput":             func() any { return new(BillingEntityBaseInput) },
-	"BillingEntityCreateInput":           func() any { return new(BillingEntityCreateInput) },
-	"BillingEntity":                      func() any { return new(BillingEntity) },
-	"BillingEntityUpdateInput":           func() any { return new(BillingEntityUpdateInput) },
-	"BillableMetricFilterObject":         func() any { return new(BillableMetricFilterObject) },
-	"BillableMetricEndpointObject":       func() any { return new(BillableMetricEndpointObject) },
-	"BillableMetricsPaginated":           func() any { return new(BillableMetricsPaginated) },
-	"BillableMetricBaseInput":            func() any { return new(BillableMetricBaseInput) },
-	"BillableMetricCreateInput":          func() any { return new(BillableMetricCreateInput) },
-	"BillableMetric":                     func() any { return new(BillableMetric) },
-	"BillableMetricUpdateInput":          func() any { return new(BillableMetricUpdateInput) },
-	"EventObject":                        func() any { return new(EventObject) },
-	"EventsPaginated":                    func() any { return new(EventsPaginated) },
-	"EventInput":                         func() any { return new(EventInput) },
-	"EventCreateInput":                   func() any { return new(EventCreateInput) },
-	"Event":                              func() any { return new(Event) },
-	"EventBatchCreateInput":              func() any { return new(EventBatchCreateInput) },
-	"EventsCollection":                   func() any { return new(EventsCollection) },
-	"CheckoutUrlObject":                  func() any { return new(CheckoutURLObject) },
-	"CheckoutUrl":                        func() any { return new(CheckoutURL) },
-	"PaymentMethodObject":                func() any { return new(PaymentMethodObject) },
-	"PaymentMethodsPaginated":            func() any { return new(PaymentMethodsPaginated) },
-	"PaymentMethod":                      func() any { return new(PaymentMethod) },
-	"ActivityLogObject":                  func() any { return new(ActivityLogObject) },
-	"ActivityLogsPaginated":              func() any { return new(ActivityLogsPaginated) },
-	"ActivityLog":                        func() any { return new(ActivityLog) },
-	"ApiLogObject":                       func() any { return new(APILogObject) },
-	"ApiLogsPaginated":                   func() any { return new(APILogsPaginated) },
-	"ApiLog":                             func() any { return new(APILog) },
-	"SecurityLogObject":                  func() any { return new(SecurityLogObject) },
-	"SecurityLogsPaginated":              func() any { return new(SecurityLogsPaginated) },
-	"SecurityLog":                        func() any { return new(SecurityLog) },
-	"WebhookEventTypeEnum":               func() any { return new(WebhookEventTypeEnum) },
-	"WebhookEndpointSigningKeyObject":    func() any { return new(WebhookEndpointSigningKeyObject) },
-	"WebhookEndpointObject":              func() any { return new(WebhookEndpointObject) },
-	"WebhookEndpointsPaginated":          func() any { return new(WebhookEndpointsPaginated) },
-	"WebhookEndpointBaseInput":           func() any { return new(WebhookEndpointBaseInput) },
-	"WebhookEndpointCreateInput":         func() any { return new(WebhookEndpointCreateInput) },
-	"WebhookEndpoint":                    func() any { return new(WebhookEndpoint) },
-	"WebhookEndpointUpdateInput":         func() any { return new(WebhookEndpointUpdateInput) },
+	"TaxObject":                           func() any { return new(TaxObject) },
+	"CursorPaginationMeta":                func() any { return new(CursorPaginationMeta) },
+	"TaxesPaginated":                      func() any { return new(TaxesPaginated) },
+	"ApiError":                            func() any { return new(ErrorBody) },
+	"TaxBaseInput":                        func() any { return new(TaxBaseInput) },
+	"TaxCreateInput":                      func() any { return new(TaxCreateInput) },
+	"Tax":                                 func() any { return new(Tax) },
+	"TaxUpdateInput":                      func() any { return new(TaxUpdateInput) },
+	"ProductCategoryObject":               func() any { return new(ProductCategoryObject) },
+	"ProductCategoriesPaginated":          func() any { return new(ProductCategoriesPaginated) },
+	"ProductCategoryBaseInput":            func() any { return new(ProductCategoryBaseInput) },
+	"ProductCategoryCreateInput":          func() any { return new(ProductCategoryCreateInput) },
+	"ProductCategory":                     func() any { return new(ProductCategory) },
+	"ProductCategoryUpdateInput":          func() any { return new(ProductCategoryUpdateInput) },
+	"BillableMetricObject":                func() any { return new(BillableMetricObject) },
+	"ProductObject":                       func() any { return new(ProductObject) },
+	"ProductsPaginated":                   func() any { return new(ProductsPaginated) },
+	"ProductBaseInput":                    func() any { return new(ProductBaseInput) },
+	"ProductCreateInput":                  func() any { return new(ProductCreateInput) },
+	"Product":                             func() any { return new(Product) },
+	"ProductUpdateInput":                  func() any { return new(ProductUpdateInput) },
+	"ProductFilterValueObject":            func() any { return new(ProductFilterValueObject) },
+	"ProductFilterObject":                 func() any { return new(ProductFilterObject) },
+	"ProductFiltersPaginated":             func() any { return new(ProductFiltersPaginated) },
+	"ProductFilterValueInput":             func() any { return new(ProductFilterValueInput) },
+	"ProductFilterBaseInput":              func() any { return new(ProductFilterBaseInput) },
+	"ProductFilterCreateInput":            func() any { return new(ProductFilterCreateInput) },
+	"ProductFilter":                       func() any { return new(ProductFilter) },
+	"ProductFilterUpdateInput":            func() any { return new(ProductFilterUpdateInput) },
+	"RateTierObject":                      func() any { return new(RateTierObject) },
+	"RatePropertiesObject":                func() any { return new(RatePropertiesObject) },
+	"RateCardRateObject":                  func() any { return new(RateCardRateObject) },
+	"RateCardObject":                      func() any { return new(RateCardObject) },
+	"RateCardsPaginated":                  func() any { return new(RateCardsPaginated) },
+	"RateTierInput":                       func() any { return new(RateTierInput) },
+	"RatePropertiesInput":                 func() any { return new(RatePropertiesInput) },
+	"RateCardRateBaseInput":               func() any { return new(RateCardRateBaseInput) },
+	"RateCardBaseInput":                   func() any { return new(RateCardBaseInput) },
+	"RateCardCreateInput":                 func() any { return new(RateCardCreateInput) },
+	"RateCard":                            func() any { return new(RateCard) },
+	"RateCardUpdateInput":                 func() any { return new(RateCardUpdateInput) },
+	"RateCardRatesCollection":             func() any { return new(RateCardRatesCollection) },
+	"RateCardRateCreateInput":             func() any { return new(RateCardRateCreateInput) },
+	"RateCardRate":                        func() any { return new(RateCardRate) },
+	"RateCardRateUpdateInput":             func() any { return new(RateCardRateUpdateInput) },
+	"CatalogPlanObject":                   func() any { return new(CatalogPlanObject) },
+	"CatalogPlansPaginated":               func() any { return new(CatalogPlansPaginated) },
+	"CatalogPlanBaseInput":                func() any { return new(CatalogPlanBaseInput) },
+	"CatalogPlanCreateInput":              func() any { return new(CatalogPlanCreateInput) },
+	"CatalogPlan":                         func() any { return new(CatalogPlan) },
+	"CatalogPlanUpdateInput":              func() any { return new(CatalogPlanUpdateInput) },
+	"PlanAppliedRateCardObject":           func() any { return new(PlanAppliedRateCardObject) },
+	"PlanAppliedRateCardsPaginated":       func() any { return new(PlanAppliedRateCardsPaginated) },
+	"RateOverrideInput":                   func() any { return new(RateOverrideInput) },
+	"RatePhaseBaseInput":                  func() any { return new(RatePhaseBaseInput) },
+	"PlanAppliedRateCardBaseInput":        func() any { return new(PlanAppliedRateCardBaseInput) },
+	"PlanAppliedRateCardCreateInput":      func() any { return new(PlanAppliedRateCardCreateInput) },
+	"PlanAppliedRateCard":                 func() any { return new(PlanAppliedRateCard) },
+	"PlanAppliedRateCardUpdateInput":      func() any { return new(PlanAppliedRateCardUpdateInput) },
+	"RateOverrideObject":                  func() any { return new(RateOverrideObject) },
+	"RatePhaseObject":                     func() any { return new(RatePhaseObject) },
+	"PlanRatePhasesCollection":            func() any { return new(PlanRatePhasesCollection) },
+	"RatePhaseCreateInput":                func() any { return new(RatePhaseCreateInput) },
+	"PlanRatePhase":                       func() any { return new(PlanRatePhase) },
+	"RatePhaseUpdateInput":                func() any { return new(RatePhaseUpdateInput) },
+	"ContractAppliedRateCardObject":       func() any { return new(ContractAppliedRateCardObject) },
+	"ContractAppliedRateCardsPaginated":   func() any { return new(ContractAppliedRateCardsPaginated) },
+	"ContractAppliedRateCardBaseInput":    func() any { return new(ContractAppliedRateCardBaseInput) },
+	"ContractAppliedRateCardCreateInput":  func() any { return new(ContractAppliedRateCardCreateInput) },
+	"ContractAppliedRateCard":             func() any { return new(ContractAppliedRateCard) },
+	"ContractAppliedRateCardUpdateInput":  func() any { return new(ContractAppliedRateCardUpdateInput) },
+	"ContractRatePhasesCollection":        func() any { return new(ContractRatePhasesCollection) },
+	"ContractRatePhase":                   func() any { return new(ContractRatePhase) },
+	"CustomerObject":                      func() any { return new(CustomerObject) },
+	"InvoiceCustomSectionObject":          func() any { return new(InvoiceCustomSectionObject) },
+	"ContractObject":                      func() any { return new(ContractObject) },
+	"ContractsPaginated":                  func() any { return new(ContractsPaginated) },
+	"ContractBaseInput":                   func() any { return new(ContractBaseInput) },
+	"ContractCreateInput":                 func() any { return new(ContractCreateInput) },
+	"Contract":                            func() any { return new(Contract) },
+	"ContractUpdateInput":                 func() any { return new(ContractUpdateInput) },
+	"RateCardUsageSegmentObject":          func() any { return new(RateCardUsageSegmentObject) },
+	"RateCardUsageObject":                 func() any { return new(RateCardUsageObject) },
+	"ContractUsageObject":                 func() any { return new(ContractUsageObject) },
+	"ContractUsage":                       func() any { return new(ContractUsage) },
+	"FeePricingUnitDetailsObject":         func() any { return new(FeePricingUnitDetailsObject) },
+	"FeeAppliedTaxObject":                 func() any { return new(FeeAppliedTaxObject) },
+	"InvoiceObject":                       func() any { return new(InvoiceObject) },
+	"FeeObject":                           func() any { return new(FeeObject) },
+	"InvoiceAppliedTaxObject":             func() any { return new(InvoiceAppliedTaxObject) },
+	"AppliedInvoiceCustomSectionObject":   func() any { return new(AppliedInvoiceCustomSectionObject) },
+	"ErrorDetailObject":                   func() any { return new(ErrorDetailObject) },
+	"InvoicesPaginated":                   func() any { return new(InvoicesPaginated) },
+	"Invoice":                             func() any { return new(Invoice) },
+	"InvoiceBaseInput":                    func() any { return new(InvoiceBaseInput) },
+	"InvoiceUpdateInput":                  func() any { return new(InvoiceUpdateInput) },
+	"FeesPaginated":                       func() any { return new(FeesPaginated) },
+	"Fee":                                 func() any { return new(Fee) },
+	"FeeBaseInput":                        func() any { return new(FeeBaseInput) },
+	"FeeUpdateInput":                      func() any { return new(FeeUpdateInput) },
+	"VoidInvoiceInput":                    func() any { return new(VoidInvoiceInput) },
+	"ResendEmailInput":                    func() any { return new(ResendEmailInput) },
+	"PaymentMethodSelectionInput":         func() any { return new(PaymentMethodSelectionInput) },
+	"RetryInvoicePaymentInput":            func() any { return new(RetryInvoicePaymentInput) },
+	"InvoicePaymentUrlObject":             func() any { return new(InvoicePaymentURLObject) },
+	"InvoicePaymentUrl":                   func() any { return new(InvoicePaymentURL) },
+	"PaymentObject":                       func() any { return new(PaymentObject) },
+	"PaymentsPaginated":                   func() any { return new(PaymentsPaginated) },
+	"PaymentBaseInput":                    func() any { return new(PaymentBaseInput) },
+	"PaymentCreateInput":                  func() any { return new(PaymentCreateInput) },
+	"Payment":                             func() any { return new(Payment) },
+	"PaymentRequestObject":                func() any { return new(PaymentRequestObject) },
+	"PaymentRequestsPaginated":            func() any { return new(PaymentRequestsPaginated) },
+	"PaymentRequestBaseInput":             func() any { return new(PaymentRequestBaseInput) },
+	"PaymentRequestCreateInput":           func() any { return new(PaymentRequestCreateInput) },
+	"PaymentRequest":                      func() any { return new(PaymentRequest) },
+	"PaymentReceiptObject":                func() any { return new(PaymentReceiptObject) },
+	"PaymentReceiptsPaginated":            func() any { return new(PaymentReceiptsPaginated) },
+	"PaymentReceipt":                      func() any { return new(PaymentReceipt) },
+	"CreditNoteItemObject":                func() any { return new(CreditNoteItemObject) },
+	"CreditNoteAppliedTaxObject":          func() any { return new(CreditNoteAppliedTaxObject) },
+	"CreditNoteErrorDetailObject":         func() any { return new(CreditNoteErrorDetailObject) },
+	"CreditNoteObject":                    func() any { return new(CreditNoteObject) },
+	"CreditNotesPaginated":                func() any { return new(CreditNotesPaginated) },
+	"CreditNoteItemInput":                 func() any { return new(CreditNoteItemInput) },
+	"CreditNoteBaseInput":                 func() any { return new(CreditNoteBaseInput) },
+	"CreditNoteCreateInput":               func() any { return new(CreditNoteCreateInput) },
+	"CreditNote":                          func() any { return new(CreditNote) },
+	"CreditNoteUpdateInput":               func() any { return new(CreditNoteUpdateInput) },
+	"CreditNoteEstimateInput":             func() any { return new(CreditNoteEstimateInput) },
+	"EstimatedCreditNoteObject":           func() any { return new(EstimatedCreditNoteObject) },
+	"EstimatedCreditNote":                 func() any { return new(EstimatedCreditNote) },
+	"MetadataInput":                       func() any { return new(MetadataInput) },
+	"Metadata":                            func() any { return new(Metadata) },
+	"ShippingAddressObject":               func() any { return new(ShippingAddressObject) },
+	"CustomerMetadataObject":              func() any { return new(CustomerMetadataObject) },
+	"IntegrationCustomerObject":           func() any { return new(IntegrationCustomerObject) },
+	"CustomerEndpointObject":              func() any { return new(CustomerEndpointObject) },
+	"CustomersPaginated":                  func() any { return new(CustomersPaginated) },
+	"ShippingAddressInput":                func() any { return new(ShippingAddressInput) },
+	"CustomerBaseInput":                   func() any { return new(CustomerBaseInput) },
+	"CustomerCreateInput":                 func() any { return new(CustomerCreateInput) },
+	"Customer":                            func() any { return new(Customer) },
+	"CustomerUpdateInput":                 func() any { return new(CustomerUpdateInput) },
+	"OrganizationObject":                  func() any { return new(OrganizationObject) },
+	"Organization":                        func() any { return new(Organization) },
+	"OrganizationUpdateInput":             func() any { return new(OrganizationUpdateInput) },
+	"BillingEntityObject":                 func() any { return new(BillingEntityObject) },
+	"BillingEntitiesPaginated":            func() any { return new(BillingEntitiesPaginated) },
+	"BillingEntityBaseInput":              func() any { return new(BillingEntityBaseInput) },
+	"BillingEntityCreateInput":            func() any { return new(BillingEntityCreateInput) },
+	"BillingEntity":                       func() any { return new(BillingEntity) },
+	"BillingEntityUpdateInput":            func() any { return new(BillingEntityUpdateInput) },
+	"BillableMetricFilterObject":          func() any { return new(BillableMetricFilterObject) },
+	"BillableMetricEndpointObject":        func() any { return new(BillableMetricEndpointObject) },
+	"BillableMetricsPaginated":            func() any { return new(BillableMetricsPaginated) },
+	"BillableMetricBaseInput":             func() any { return new(BillableMetricBaseInput) },
+	"BillableMetricCreateInput":           func() any { return new(BillableMetricCreateInput) },
+	"BillableMetric":                      func() any { return new(BillableMetric) },
+	"BillableMetricUpdateInput":           func() any { return new(BillableMetricUpdateInput) },
+	"EventObject":                         func() any { return new(EventObject) },
+	"EventsPaginated":                     func() any { return new(EventsPaginated) },
+	"EventInput":                          func() any { return new(EventInput) },
+	"EventCreateInput":                    func() any { return new(EventCreateInput) },
+	"Event":                               func() any { return new(Event) },
+	"EventBatchCreateInput":               func() any { return new(EventBatchCreateInput) },
+	"EventsCollection":                    func() any { return new(EventsCollection) },
+	"CheckoutUrlObject":                   func() any { return new(CheckoutURLObject) },
+	"CheckoutUrl":                         func() any { return new(CheckoutURL) },
+	"PaymentMethodObject":                 func() any { return new(PaymentMethodObject) },
+	"PaymentMethodsPaginated":             func() any { return new(PaymentMethodsPaginated) },
+	"PaymentMethod":                       func() any { return new(PaymentMethod) },
+	"ActivityLogObject":                   func() any { return new(ActivityLogObject) },
+	"ActivityLogsPaginated":               func() any { return new(ActivityLogsPaginated) },
+	"ActivityLog":                         func() any { return new(ActivityLog) },
+	"ApiLogObject":                        func() any { return new(APILogObject) },
+	"ApiLogsPaginated":                    func() any { return new(APILogsPaginated) },
+	"ApiLog":                              func() any { return new(APILog) },
+	"SecurityLogObject":                   func() any { return new(SecurityLogObject) },
+	"SecurityLogsPaginated":               func() any { return new(SecurityLogsPaginated) },
+	"SecurityLog":                         func() any { return new(SecurityLog) },
+	"WebhookEventTypeEnum":                func() any { return new(WebhookEventTypeEnum) },
+	"WebhookEndpointSigningKeyObject":     func() any { return new(WebhookEndpointSigningKeyObject) },
+	"WebhookEndpointObject":               func() any { return new(WebhookEndpointObject) },
+	"WebhookEndpointsPaginated":           func() any { return new(WebhookEndpointsPaginated) },
+	"WebhookEndpointBaseInput":            func() any { return new(WebhookEndpointBaseInput) },
+	"WebhookEndpointCreateInput":          func() any { return new(WebhookEndpointCreateInput) },
+	"WebhookEndpoint":                     func() any { return new(WebhookEndpoint) },
+	"WebhookEndpointUpdateInput":          func() any { return new(WebhookEndpointUpdateInput) },
+	"FeaturePrivilegeObject":              func() any { return new(FeaturePrivilegeObject) },
+	"FeatureObject":                       func() any { return new(FeatureObject) },
+	"FeaturesPaginated":                   func() any { return new(FeaturesPaginated) },
+	"FeaturePrivilegeBaseInput":           func() any { return new(FeaturePrivilegeBaseInput) },
+	"FeatureCreateInput":                  func() any { return new(FeatureCreateInput) },
+	"Feature":                             func() any { return new(Feature) },
+	"FeatureUpdateInput":                  func() any { return new(FeatureUpdateInput) },
+	"FeaturePrivilegesCollection":         func() any { return new(FeaturePrivilegesCollection) },
+	"FeaturePrivilegeCreateInput":         func() any { return new(FeaturePrivilegeCreateInput) },
+	"FeaturePrivilege":                    func() any { return new(FeaturePrivilege) },
+	"FeaturePrivilegeUpdateInput":         func() any { return new(FeaturePrivilegeUpdateInput) },
+	"CatalogWalletSelectorObject":         func() any { return new(CatalogWalletSelectorObject) },
+	"CatalogWalletAppliesToObject":        func() any { return new(CatalogWalletAppliesToObject) },
+	"PlanWalletObject":                    func() any { return new(PlanWalletObject) },
+	"PlanWalletsPaginated":                func() any { return new(PlanWalletsPaginated) },
+	"CatalogWalletSelectorInput":          func() any { return new(CatalogWalletSelectorInput) },
+	"CatalogWalletAppliesToInput":         func() any { return new(CatalogWalletAppliesToInput) },
+	"PlanWalletCreateInput":               func() any { return new(PlanWalletCreateInput) },
+	"PlanWallet":                          func() any { return new(PlanWallet) },
+	"PlanWalletUpdateInput":               func() any { return new(PlanWalletUpdateInput) },
+	"ContractWalletObject":                func() any { return new(ContractWalletObject) },
+	"ContractWalletsPaginated":            func() any { return new(ContractWalletsPaginated) },
+	"ContractWalletCreateInput":           func() any { return new(ContractWalletCreateInput) },
+	"ContractWallet":                      func() any { return new(ContractWallet) },
+	"ContractWalletUpdateInput":           func() any { return new(ContractWalletUpdateInput) },
+	"ContractWalletTransactionObject":     func() any { return new(ContractWalletTransactionObject) },
+	"ContractWalletTransactionsPaginated": func() any { return new(ContractWalletTransactionsPaginated) },
+	"ContractWalletTransaction":           func() any { return new(ContractWalletTransaction) },
+	"AlertThresholdObject":                func() any { return new(AlertThresholdObject) },
+	"CatalogWalletAlertObject":            func() any { return new(CatalogWalletAlertObject) },
+	"CatalogWalletAlertsCollection":       func() any { return new(CatalogWalletAlertsCollection) },
+	"CatalogWalletAlertThresholdInput":    func() any { return new(CatalogWalletAlertThresholdInput) },
+	"CatalogWalletAlertCreateInput":       func() any { return new(CatalogWalletAlertCreateInput) },
+	"CatalogWalletAlert":                  func() any { return new(CatalogWalletAlert) },
+	"CatalogWalletAlertUpdateInput":       func() any { return new(CatalogWalletAlertUpdateInput) },
+	"ContractAlertScopeObject":            func() any { return new(ContractAlertScopeObject) },
+	"ContractAlertObject":                 func() any { return new(ContractAlertObject) },
+	"ContractAlertsPaginated":             func() any { return new(ContractAlertsPaginated) },
+	"ContractAlertScopeInput":             func() any { return new(ContractAlertScopeInput) },
+	"AlertThresholdInput":                 func() any { return new(AlertThresholdInput) },
+	"ContractAlertCreateInput":            func() any { return new(ContractAlertCreateInput) },
+	"ContractAlert":                       func() any { return new(ContractAlert) },
+	"ContractAlertUpdateInput":            func() any { return new(ContractAlertUpdateInput) },
+	"PlanEntitlementValueObject":          func() any { return new(PlanEntitlementValueObject) },
+	"PlanEntitlementObject":               func() any { return new(PlanEntitlementObject) },
+	"PlanEntitlementsCollection":          func() any { return new(PlanEntitlementsCollection) },
+	"EntitlementsUpdateInput":             func() any { return new(EntitlementsUpdateInput) },
+	"PlanEntitlement":                     func() any { return new(PlanEntitlement) },
+	"ContractEntitlementValueObject":      func() any { return new(ContractEntitlementValueObject) },
+	"ContractEntitlementObject":           func() any { return new(ContractEntitlementObject) },
+	"ContractEntitlementsCollection":      func() any { return new(ContractEntitlementsCollection) },
+	"ContractEntitlement":                 func() any { return new(ContractEntitlement) },
 }
 
 func decodeOperationInput[T any](input any) (T, error) {

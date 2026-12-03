@@ -1,4 +1,4 @@
-// Code generated from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0; DO NOT EDIT.
+// Code generated from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3; DO NOT EDIT.
 
 package v2
 
@@ -98,6 +98,36 @@ func (c *Client) SecurityLog() *SecurityLogService {
 }
 func (c *Client) WebhookEndpoint() *WebhookEndpointService {
 	return &WebhookEndpointService{resource{client: c, parents: map[string]string{}}}
+}
+func (c *Client) Feature() *FeatureService {
+	return &FeatureService{resource{client: c, parents: map[string]string{}}}
+}
+func (c *Client) FeaturePrivilege(featureCode string) *FeaturePrivilegeService {
+	return &FeaturePrivilegeService{resource{client: c, parents: map[string]string{"feature_code": featureCode}}}
+}
+func (c *Client) PlanWallet(planCode string) *PlanWalletService {
+	return &PlanWalletService{resource{client: c, parents: map[string]string{"plan_code": planCode}}}
+}
+func (c *Client) ContractWallet(contractExternalID string) *ContractWalletService {
+	return &ContractWalletService{resource{client: c, parents: map[string]string{"contract_external_id": contractExternalID}}}
+}
+func (c *Client) ContractWalletTransaction(contractExternalID string, walletCode string) *ContractWalletTransactionService {
+	return &ContractWalletTransactionService{resource{client: c, parents: map[string]string{"contract_external_id": contractExternalID, "wallet_code": walletCode}}}
+}
+func (c *Client) PlanWalletAlert(planCode string, walletCode string) *PlanWalletAlertService {
+	return &PlanWalletAlertService{resource{client: c, parents: map[string]string{"plan_code": planCode, "wallet_code": walletCode}}}
+}
+func (c *Client) ContractWalletAlert(contractExternalID string, walletCode string) *ContractWalletAlertService {
+	return &ContractWalletAlertService{resource{client: c, parents: map[string]string{"contract_external_id": contractExternalID, "wallet_code": walletCode}}}
+}
+func (c *Client) ContractAlert(contractExternalID string) *ContractAlertService {
+	return &ContractAlertService{resource{client: c, parents: map[string]string{"contract_external_id": contractExternalID}}}
+}
+func (c *Client) PlanEntitlement(planCode string) *PlanEntitlementService {
+	return &PlanEntitlementService{resource{client: c, parents: map[string]string{"plan_code": planCode}}}
+}
+func (c *Client) ContractEntitlement(contractExternalID string) *ContractEntitlementService {
+	return &ContractEntitlementService{resource{client: c, parents: map[string]string{"contract_external_id": contractExternalID}}}
 }
 
 func (c *Client) CatalogPlan() *CatalogPlanService { return c.Plan() }

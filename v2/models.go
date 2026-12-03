@@ -1,4 +1,4 @@
-// Code generated from Lago OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0; DO NOT EDIT.
+// Code generated from Lago OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3; DO NOT EDIT.
 
 package v2
 
@@ -185,6 +185,7 @@ type ContractAppliedRateCardCreate struct {
 	Units             Optional[string]                                        `json:"units,omitzero"`
 	RatePhases        Optional[[]ContractAppliedRateCardCreateRatePhasesItem] `json:"rate_phases,omitzero"`
 	BillingAnchorDate Optional[string]                                        `json:"billing_anchor_date,omitzero"`
+	BillingScope      Optional[string]                                        `json:"billing_scope,omitzero"`
 }
 
 type ContractAppliedRateCardCreateRatePhasesItem struct {
@@ -198,6 +199,7 @@ type ContractAppliedRateCardCreateRatePhasesItem struct {
 type ContractAppliedRateCardUpdate struct {
 	Units             Optional[string] `json:"units,omitzero"`
 	BillingAnchorDate Optional[string] `json:"billing_anchor_date,omitzero"`
+	BillingScope      Optional[string] `json:"billing_scope,omitzero"`
 }
 
 type ContractCreate struct {
@@ -207,7 +209,6 @@ type ContractCreate struct {
 	Name                 Optional[string]                              `json:"name,omitzero"`
 	PlanCode             Optional[string]                              `json:"plan_code,omitzero"`
 	Status               Optional[string]                              `json:"status,omitzero"`
-	BillingTime          Optional[string]                              `json:"billing_time,omitzero"`
 	BillingAnchorDate    Optional[string]                              `json:"billing_anchor_date,omitzero"`
 	StartedAt            Optional[string]                              `json:"started_at,omitzero"`
 	EndedAt              Optional[string]                              `json:"ended_at,omitzero"`
@@ -225,7 +226,6 @@ type ContractUpdate struct {
 	Name                 Optional[string]                              `json:"name,omitzero"`
 	Status               Optional[string]                              `json:"status,omitzero"`
 	PlanCode             Optional[string]                              `json:"plan_code,omitzero"`
-	BillingTime          Optional[string]                              `json:"billing_time,omitzero"`
 	BillingAnchorDate    Optional[string]                              `json:"billing_anchor_date,omitzero"`
 	StartedAt            Optional[string]                              `json:"started_at,omitzero"`
 	EndedAt              Optional[string]                              `json:"ended_at,omitzero"`
@@ -526,6 +526,111 @@ type WebhookEndpointUpdate struct {
 	WebhookURL    Optional[string]   `json:"webhook_url,omitzero"`
 	SignatureAlgo Optional[string]   `json:"signature_algo,omitzero"`
 	EventTypes    Optional[[]string] `json:"event_types,omitzero"`
+}
+
+type FeatureCreate struct {
+	Code        string                                `json:"code"`
+	Name        Optional[string]                      `json:"name,omitzero"`
+	Description Optional[string]                      `json:"description,omitzero"`
+	Privileges  Optional[[]FeaturePrivilegeBaseInput] `json:"privileges,omitzero"`
+}
+
+type FeatureUpdate struct {
+	Name        Optional[string] `json:"name,omitzero"`
+	Description Optional[string] `json:"description,omitzero"`
+}
+
+type FeaturePrivilegeCreate struct {
+	Code          string             `json:"code"`
+	Name          Optional[string]   `json:"name,omitzero"`
+	ValueType     Optional[string]   `json:"value_type,omitzero"`
+	SelectOptions Optional[[]string] `json:"select_options,omitzero"`
+}
+
+type FeaturePrivilegeUpdate struct {
+	Name          Optional[string]   `json:"name,omitzero"`
+	SelectOptions Optional[[]string] `json:"select_options,omitzero"`
+}
+
+type PlanWalletCreate struct {
+	Code                string                                 `json:"code"`
+	Name                Optional[string]                       `json:"name,omitzero"`
+	InvoiceDisplayName  Optional[string]                       `json:"invoice_display_name,omitzero"`
+	Currency            string                                 `json:"currency"`
+	TaxApplication      Optional[string]                       `json:"tax_application,omitzero"`
+	Priority            Optional[int64]                        `json:"priority,omitzero"`
+	TopUpMinAmountCents Optional[int64]                        `json:"top_up_min_amount_cents,omitzero"`
+	TopUpMaxAmountCents Optional[int64]                        `json:"top_up_max_amount_cents,omitzero"`
+	TaxCodes            Optional[[]string]                     `json:"tax_codes,omitzero"`
+	AppliesTo           Optional[*CatalogWalletAppliesToInput] `json:"applies_to,omitzero"`
+	Metadata            Optional[map[string]*string]           `json:"metadata,omitzero"`
+}
+
+type PlanWalletUpdate struct {
+	Code                Optional[string]                       `json:"code,omitzero"`
+	Name                Optional[string]                       `json:"name,omitzero"`
+	InvoiceDisplayName  Optional[string]                       `json:"invoice_display_name,omitzero"`
+	Currency            Optional[string]                       `json:"currency,omitzero"`
+	TaxApplication      Optional[string]                       `json:"tax_application,omitzero"`
+	Priority            Optional[int64]                        `json:"priority,omitzero"`
+	TopUpMinAmountCents Optional[int64]                        `json:"top_up_min_amount_cents,omitzero"`
+	TopUpMaxAmountCents Optional[int64]                        `json:"top_up_max_amount_cents,omitzero"`
+	TaxCodes            Optional[[]string]                     `json:"tax_codes,omitzero"`
+	AppliesTo           Optional[*CatalogWalletAppliesToInput] `json:"applies_to,omitzero"`
+	Metadata            Optional[map[string]*string]           `json:"metadata,omitzero"`
+}
+
+type ContractWalletCreate struct {
+	Code                string                                 `json:"code"`
+	Name                Optional[string]                       `json:"name,omitzero"`
+	InvoiceDisplayName  Optional[string]                       `json:"invoice_display_name,omitzero"`
+	Currency            string                                 `json:"currency"`
+	TaxApplication      Optional[string]                       `json:"tax_application,omitzero"`
+	Priority            Optional[int64]                        `json:"priority,omitzero"`
+	TopUpMinAmountCents Optional[int64]                        `json:"top_up_min_amount_cents,omitzero"`
+	TopUpMaxAmountCents Optional[int64]                        `json:"top_up_max_amount_cents,omitzero"`
+	TaxCodes            Optional[[]string]                     `json:"tax_codes,omitzero"`
+	AppliesTo           Optional[*CatalogWalletAppliesToInput] `json:"applies_to,omitzero"`
+	Metadata            Optional[map[string]*string]           `json:"metadata,omitzero"`
+}
+
+type ContractWalletUpdate struct {
+	Code                Optional[string]                       `json:"code,omitzero"`
+	Name                Optional[string]                       `json:"name,omitzero"`
+	InvoiceDisplayName  Optional[string]                       `json:"invoice_display_name,omitzero"`
+	Currency            Optional[string]                       `json:"currency,omitzero"`
+	TaxApplication      Optional[string]                       `json:"tax_application,omitzero"`
+	Priority            Optional[int64]                        `json:"priority,omitzero"`
+	TopUpMinAmountCents Optional[int64]                        `json:"top_up_min_amount_cents,omitzero"`
+	TopUpMaxAmountCents Optional[int64]                        `json:"top_up_max_amount_cents,omitzero"`
+	TaxCodes            Optional[[]string]                     `json:"tax_codes,omitzero"`
+	AppliesTo           Optional[*CatalogWalletAppliesToInput] `json:"applies_to,omitzero"`
+	Metadata            Optional[map[string]*string]           `json:"metadata,omitzero"`
+}
+
+type CatalogWalletAlertCreate struct {
+	Code       string                             `json:"code"`
+	Name       Optional[string]                   `json:"name,omitzero"`
+	AlertType  string                             `json:"alert_type"`
+	Thresholds []CatalogWalletAlertThresholdInput `json:"thresholds"`
+}
+
+type CatalogWalletAlertUpdate struct {
+	Name       Optional[string]                             `json:"name,omitzero"`
+	Thresholds Optional[[]CatalogWalletAlertThresholdInput] `json:"thresholds,omitzero"`
+}
+
+type ContractAlertCreate struct {
+	Code       string                    `json:"code"`
+	Name       Optional[string]          `json:"name,omitzero"`
+	AlertType  string                    `json:"alert_type"`
+	Scope      []ContractAlertScopeInput `json:"scope"`
+	Thresholds []AlertThresholdInput     `json:"thresholds"`
+}
+
+type ContractAlertUpdate struct {
+	Name       Optional[string]                `json:"name,omitzero"`
+	Thresholds Optional[[]AlertThresholdInput] `json:"thresholds,omitzero"`
 }
 
 type TaxObject struct {
@@ -1094,6 +1199,7 @@ type ContractAppliedRateCardObject struct {
 	CreatedAt          string  `json:"created_at"`
 	UpdatedAt          string  `json:"updated_at"`
 	DeletedAt          *string `json:"deleted_at"`
+	BillingScope       string  `json:"billing_scope"`
 }
 
 type ContractAppliedRateCardsPaginated struct {
@@ -1106,6 +1212,7 @@ type ContractAppliedRateCardBaseInput struct {
 	Units             Optional[string]                                           `json:"units,omitzero"`
 	RatePhases        Optional[[]ContractAppliedRateCardBaseInputRatePhasesItem] `json:"rate_phases,omitzero"`
 	BillingAnchorDate Optional[string]                                           `json:"billing_anchor_date,omitzero"`
+	BillingScope      Optional[string]                                           `json:"billing_scope,omitzero"`
 }
 
 type ContractAppliedRateCardBaseInputRatePhasesItem struct {
@@ -1201,7 +1308,6 @@ type ContractObject struct {
 	Name                       *string                          `json:"name"`
 	PlanCode                   *string                          `json:"plan_code"`
 	Status                     string                           `json:"status"`
-	BillingTime                string                           `json:"billing_time"`
 	ConsolidateInvoice         bool                             `json:"consolidate_invoice"`
 	PurchaseOrderNumber        *string                          `json:"purchase_order_number"`
 	BillingAnchorDate          *string                          `json:"billing_anchor_date"`
@@ -1231,7 +1337,6 @@ type ContractBaseInput struct {
 	Name                 Optional[string]                                 `json:"name,omitzero"`
 	PlanCode             Optional[string]                                 `json:"plan_code,omitzero"`
 	Status               Optional[string]                                 `json:"status,omitzero"`
-	BillingTime          Optional[string]                                 `json:"billing_time,omitzero"`
 	BillingAnchorDate    Optional[string]                                 `json:"billing_anchor_date,omitzero"`
 	StartedAt            Optional[string]                                 `json:"started_at,omitzero"`
 	EndedAt              Optional[string]                                 `json:"ended_at,omitzero"`
@@ -1257,29 +1362,38 @@ type ContractUpdateInput struct {
 	Contract *ContractUpdate `json:"contract"`
 }
 
+type RateCardUsageSegmentObject struct {
+	RateModel      string         `json:"rate_model"`
+	RateProperties map[string]any `json:"rate_properties"`
+	Units          string         `json:"units"`
+	EventsCount    int64          `json:"events_count"`
+	AmountCents    int64          `json:"amount_cents"`
+	FromDatetime   string         `json:"from_datetime"`
+	ToDatetime     string         `json:"to_datetime"`
+}
+
 type RateCardUsageObject struct {
-	RateCardCode        string         `json:"rate_card_code"`
-	RateCardName        string         `json:"rate_card_name"`
-	ProductCode         string         `json:"product_code"`
-	ProductName         string         `json:"product_name"`
-	ProductCategoryCode *string        `json:"product_category_code"`
-	ProductCategoryName *string        `json:"product_category_name"`
-	ProductFilterCode   *string        `json:"product_filter_code"`
-	ProductFilterName   *string        `json:"product_filter_name"`
-	InvoiceDisplayName  string         `json:"invoice_display_name"`
-	ProductType         string         `json:"product_type"`
-	BillableMetricCode  *string        `json:"billable_metric_code"`
-	BillingTiming       string         `json:"billing_timing"`
-	RatePhaseCode       *string        `json:"rate_phase_code"`
-	RatePhaseName       *string        `json:"rate_phase_name"`
-	RateSource          string         `json:"rate_source"`
-	RateModel           string         `json:"rate_model"`
-	RateProperties      map[string]any `json:"rate_properties"`
-	Units               string         `json:"units"`
-	EventsCount         int64          `json:"events_count"`
-	AmountCents         int64          `json:"amount_cents"`
-	FromDatetime        string         `json:"from_datetime"`
-	ToDatetime          string         `json:"to_datetime"`
+	RateCardCode        string                       `json:"rate_card_code"`
+	RateCardName        string                       `json:"rate_card_name"`
+	ProductCode         string                       `json:"product_code"`
+	ProductName         string                       `json:"product_name"`
+	ProductCategoryCode *string                      `json:"product_category_code"`
+	ProductCategoryName *string                      `json:"product_category_name"`
+	ProductFilterCode   *string                      `json:"product_filter_code"`
+	ProductFilterName   *string                      `json:"product_filter_name"`
+	InvoiceDisplayName  string                       `json:"invoice_display_name"`
+	ProductType         string                       `json:"product_type"`
+	BillableMetricCode  *string                      `json:"billable_metric_code"`
+	BillingTiming       string                       `json:"billing_timing"`
+	RatePhaseCode       *string                      `json:"rate_phase_code"`
+	RatePhaseName       *string                      `json:"rate_phase_name"`
+	RateSource          string                       `json:"rate_source"`
+	Units               string                       `json:"units"`
+	EventsCount         int64                        `json:"events_count"`
+	AmountCents         int64                        `json:"amount_cents"`
+	FromDatetime        string                       `json:"from_datetime"`
+	ToDatetime          string                       `json:"to_datetime"`
+	Segments            []RateCardUsageSegmentObject `json:"segments"`
 }
 
 type ContractUsageObject struct {
@@ -1415,6 +1529,9 @@ type FeeObject struct {
 	Rate                              *RateCardRateObject          `json:"rate,omitempty"`
 	Contract                          *ContractObject              `json:"contract,omitempty"`
 	Customer                          *CustomerObject              `json:"customer,omitempty"`
+	LagoWalletID                      *string                      `json:"lago_wallet_id"`
+	WalletCode                        *string                      `json:"wallet_code"`
+	LagoWalletTransactionID           *string                      `json:"lago_wallet_transaction_id"`
 }
 
 type InvoiceAppliedTaxObject struct {
@@ -2259,4 +2376,353 @@ type WebhookEndpoint struct {
 
 type WebhookEndpointUpdateInput struct {
 	WebhookEndpoint *WebhookEndpointUpdate `json:"webhook_endpoint"`
+}
+
+type FeaturePrivilegeObject struct {
+	LagoID        string   `json:"lago_id"`
+	FeatureCode   string   `json:"feature_code"`
+	Code          string   `json:"code"`
+	Name          *string  `json:"name"`
+	ValueType     string   `json:"value_type"`
+	SelectOptions []string `json:"select_options"`
+	CreatedAt     string   `json:"created_at"`
+	UpdatedAt     string   `json:"updated_at"`
+	DeletedAt     *string  `json:"deleted_at"`
+}
+
+type FeatureObject struct {
+	LagoID      string                    `json:"lago_id"`
+	Code        string                    `json:"code"`
+	Name        *string                   `json:"name"`
+	Description *string                   `json:"description"`
+	CreatedAt   string                    `json:"created_at"`
+	UpdatedAt   string                    `json:"updated_at"`
+	DeletedAt   *string                   `json:"deleted_at"`
+	Privileges  *[]FeaturePrivilegeObject `json:"privileges,omitempty"`
+}
+
+type FeaturesPaginated struct {
+	Features []FeatureObject       `json:"features"`
+	Meta     *CursorPaginationMeta `json:"meta"`
+}
+
+type FeaturePrivilegeBaseInput struct {
+	Code          string             `json:"code"`
+	Name          Optional[string]   `json:"name,omitzero"`
+	ValueType     Optional[string]   `json:"value_type,omitzero"`
+	SelectOptions Optional[[]string] `json:"select_options,omitzero"`
+}
+
+type FeatureCreateInput struct {
+	Feature *FeatureCreate `json:"feature"`
+}
+
+type Feature struct {
+	Feature *FeatureObject `json:"feature"`
+}
+
+type FeatureUpdateInput struct {
+	Feature *FeatureUpdate `json:"feature"`
+}
+
+type FeaturePrivilegesCollection struct {
+	Privileges []FeaturePrivilegeObject `json:"privileges"`
+}
+
+type FeaturePrivilegeCreateInput struct {
+	Privilege *FeaturePrivilegeCreate `json:"privilege"`
+}
+
+type FeaturePrivilege struct {
+	Privilege *FeaturePrivilegeObject `json:"privilege"`
+}
+
+type FeaturePrivilegeUpdateInput struct {
+	Privilege *FeaturePrivilegeUpdate `json:"privilege"`
+}
+
+type CatalogWalletSelectorObject struct {
+	Type               string  `json:"type"`
+	Code               string  `json:"code"`
+	WithProductFilters *bool   `json:"with_product_filters,omitempty"`
+	ProductCode        *string `json:"product_code,omitempty"`
+}
+
+type CatalogWalletAppliesToObject struct {
+	Include []CatalogWalletSelectorObject `json:"include"`
+}
+
+type PlanWalletObject struct {
+	LagoID              string                        `json:"lago_id"`
+	PlanCode            string                        `json:"plan_code"`
+	Code                string                        `json:"code"`
+	Name                *string                       `json:"name"`
+	InvoiceDisplayName  *string                       `json:"invoice_display_name"`
+	Currency            string                        `json:"currency"`
+	TaxApplication      string                        `json:"tax_application"`
+	Priority            int64                         `json:"priority"`
+	TopUpMinAmountCents *int64                        `json:"top_up_min_amount_cents"`
+	TopUpMaxAmountCents *int64                        `json:"top_up_max_amount_cents"`
+	AppliesTo           *CatalogWalletAppliesToObject `json:"applies_to"`
+	CreatedAt           string                        `json:"created_at"`
+	UpdatedAt           string                        `json:"updated_at"`
+	DeletedAt           *string                       `json:"deleted_at"`
+	Taxes               *[]TaxObject                  `json:"taxes,omitempty"`
+	Metadata            *map[string]any               `json:"metadata,omitempty"`
+}
+
+type PlanWalletsPaginated struct {
+	PlanWallets []PlanWalletObject    `json:"plan_wallets"`
+	Meta        *CursorPaginationMeta `json:"meta"`
+}
+
+type CatalogWalletSelectorInput struct {
+	Type               string           `json:"type"`
+	Code               string           `json:"code"`
+	ProductCode        Optional[string] `json:"product_code,omitzero"`
+	WithProductFilters Optional[bool]   `json:"with_product_filters,omitzero"`
+}
+
+type CatalogWalletAppliesToInput struct {
+	Include Optional[[]CatalogWalletSelectorInput] `json:"include,omitzero"`
+}
+
+type PlanWalletCreateInput struct {
+	PlanWallet *PlanWalletCreate `json:"plan_wallet"`
+}
+
+type PlanWallet struct {
+	PlanWallet *PlanWalletObject `json:"plan_wallet"`
+}
+
+type PlanWalletUpdateInput struct {
+	PlanWallet *PlanWalletUpdate `json:"plan_wallet"`
+}
+
+type ContractWalletObject struct {
+	LagoID                   string                        `json:"lago_id"`
+	LagoContractID           string                        `json:"lago_contract_id"`
+	ExternalContractID       string                        `json:"external_contract_id"`
+	ContractCode             *string                       `json:"contract_code"`
+	ExternalCustomerID       string                        `json:"external_customer_id"`
+	Code                     string                        `json:"code"`
+	Name                     *string                       `json:"name"`
+	InvoiceDisplayName       *string                       `json:"invoice_display_name"`
+	Currency                 string                        `json:"currency"`
+	TaxApplication           string                        `json:"tax_application"`
+	Priority                 int64                         `json:"priority"`
+	TopUpMinAmountCents      *int64                        `json:"top_up_min_amount_cents"`
+	TopUpMaxAmountCents      *int64                        `json:"top_up_max_amount_cents"`
+	AppliesTo                *CatalogWalletAppliesToObject `json:"applies_to"`
+	BalanceCents             int64                         `json:"balance_cents"`
+	OngoingBalanceCents      int64                         `json:"ongoing_balance_cents"`
+	LastOngoingBalanceSyncAt *string                       `json:"last_ongoing_balance_sync_at"`
+	TerminatedAt             *string                       `json:"terminated_at"`
+	CreatedAt                string                        `json:"created_at"`
+	UpdatedAt                string                        `json:"updated_at"`
+	DeletedAt                *string                       `json:"deleted_at"`
+	Taxes                    *[]TaxObject                  `json:"taxes,omitempty"`
+	Metadata                 *map[string]any               `json:"metadata,omitempty"`
+}
+
+type ContractWalletsPaginated struct {
+	ContractWallets []ContractWalletObject `json:"contract_wallets"`
+	Meta            *CursorPaginationMeta  `json:"meta"`
+}
+
+type ContractWalletCreateInput struct {
+	ContractWallet *ContractWalletCreate `json:"contract_wallet"`
+}
+
+type ContractWallet struct {
+	ContractWallet *ContractWalletObject `json:"contract_wallet"`
+}
+
+type ContractWalletUpdateInput struct {
+	ContractWallet *ContractWalletUpdate `json:"contract_wallet"`
+}
+
+type ContractWalletTransactionObject struct {
+	LagoID                     string  `json:"lago_id"`
+	LagoWalletID               string  `json:"lago_wallet_id"`
+	WalletCode                 string  `json:"wallet_code"`
+	LagoInvoiceID              *string `json:"lago_invoice_id"`
+	LagoCreditAllocationID     *string `json:"lago_credit_allocation_id"`
+	CreditAllocationCode       *string `json:"credit_allocation_code"`
+	Direction                  string  `json:"direction"`
+	Status                     string  `json:"status"`
+	Reason                     string  `json:"reason"`
+	AllocationType             *string `json:"allocation_type"`
+	Currency                   string  `json:"currency"`
+	PurchaseAmountCents        *int64  `json:"purchase_amount_cents"`
+	CreditAmountCents          int64   `json:"credit_amount_cents"`
+	RemainingCreditAmountCents *int64  `json:"remaining_credit_amount_cents"`
+	Priority                   *int64  `json:"priority"`
+	SettledAt                  *string `json:"settled_at"`
+	FailedAt                   *string `json:"failed_at"`
+	CreatedAt                  string  `json:"created_at"`
+	UpdatedAt                  string  `json:"updated_at"`
+}
+
+type ContractWalletTransactionsPaginated struct {
+	WalletTransactions []ContractWalletTransactionObject `json:"wallet_transactions"`
+	Meta               *CursorPaginationMeta             `json:"meta"`
+}
+
+type ContractWalletTransaction struct {
+	WalletTransaction *ContractWalletTransactionObject `json:"wallet_transaction"`
+}
+
+type AlertThresholdObject struct {
+	Code      *string  `json:"code"`
+	Value     string   `json:"value"`
+	Recurring bool     `json:"recurring"`
+	NotifyOn  []string `json:"notify_on"`
+}
+
+type CatalogWalletAlertObject struct {
+	LagoID             string                 `json:"lago_id"`
+	LagoWalletID       string                 `json:"lago_wallet_id"`
+	WalletCode         string                 `json:"wallet_code"`
+	Currency           string                 `json:"currency"`
+	PlanCode           *string                `json:"plan_code"`
+	LagoContractID     *string                `json:"lago_contract_id"`
+	ExternalContractID *string                `json:"external_contract_id"`
+	ContractCode       *string                `json:"contract_code"`
+	ExternalCustomerID *string                `json:"external_customer_id"`
+	Code               string                 `json:"code"`
+	Name               *string                `json:"name"`
+	AlertType          string                 `json:"alert_type"`
+	Direction          string                 `json:"direction"`
+	Thresholds         []AlertThresholdObject `json:"thresholds"`
+	PreviousValue      *string                `json:"previous_value"`
+	LastProcessedAt    *string                `json:"last_processed_at"`
+	CreatedAt          string                 `json:"created_at"`
+	UpdatedAt          string                 `json:"updated_at"`
+}
+
+type CatalogWalletAlertsCollection struct {
+	Alerts []CatalogWalletAlertObject `json:"alerts"`
+}
+
+type CatalogWalletAlertThresholdInput struct {
+	Code      Optional[string]   `json:"code,omitzero"`
+	Value     any                `json:"value"`
+	Recurring Optional[bool]     `json:"recurring,omitzero"`
+	NotifyOn  Optional[[]string] `json:"notify_on,omitzero"`
+}
+
+type CatalogWalletAlertCreateInput struct {
+	Alert *CatalogWalletAlertCreate `json:"alert"`
+}
+
+type CatalogWalletAlert struct {
+	Alert *CatalogWalletAlertObject `json:"alert"`
+}
+
+type CatalogWalletAlertUpdateInput struct {
+	Alert *CatalogWalletAlertUpdate `json:"alert"`
+}
+
+type ContractAlertScopeObject struct {
+	Type               string    `json:"type"`
+	ProductCode        string    `json:"product_code"`
+	ProductFilterCodes *[]string `json:"product_filter_codes,omitempty"`
+	WithProductFilters *bool     `json:"with_product_filters,omitempty"`
+}
+
+type ContractAlertObject struct {
+	LagoID             string                     `json:"lago_id"`
+	ExternalContractID string                     `json:"external_contract_id"`
+	Code               string                     `json:"code"`
+	Name               *string                    `json:"name"`
+	AlertType          string                     `json:"alert_type"`
+	Scope              []ContractAlertScopeObject `json:"scope"`
+	Direction          string                     `json:"direction"`
+	Thresholds         []AlertThresholdObject     `json:"thresholds"`
+	PreviousValue      string                     `json:"previous_value"`
+	LastProcessedAt    *string                    `json:"last_processed_at"`
+	CreatedAt          string                     `json:"created_at"`
+	UpdatedAt          string                     `json:"updated_at"`
+	DeletedAt          *string                    `json:"deleted_at"`
+}
+
+type ContractAlertsPaginated struct {
+	Alerts []ContractAlertObject `json:"alerts"`
+	Meta   *CursorPaginationMeta `json:"meta"`
+}
+
+type ContractAlertScopeInput struct {
+	Type               string             `json:"type"`
+	ProductCode        string             `json:"product_code"`
+	ProductFilterCodes Optional[[]string] `json:"product_filter_codes,omitzero"`
+	WithProductFilters Optional[bool]     `json:"with_product_filters,omitzero"`
+}
+
+type AlertThresholdInput struct {
+	Code      Optional[string]   `json:"code,omitzero"`
+	Value     any                `json:"value"`
+	Recurring Optional[bool]     `json:"recurring,omitzero"`
+	NotifyOn  Optional[[]string] `json:"notify_on,omitzero"`
+}
+
+type ContractAlertCreateInput struct {
+	Alert *ContractAlertCreate `json:"alert"`
+}
+
+type ContractAlert struct {
+	Alert *ContractAlertObject `json:"alert"`
+}
+
+type ContractAlertUpdateInput struct {
+	Alert *ContractAlertUpdate `json:"alert"`
+}
+
+type PlanEntitlementValueObject struct {
+	PrivilegeCode string `json:"privilege_code"`
+	Value         any    `json:"value"`
+}
+
+type PlanEntitlementObject struct {
+	LagoID      string                       `json:"lago_id"`
+	PlanCode    *string                      `json:"plan_code"`
+	FeatureCode string                       `json:"feature_code"`
+	Values      []PlanEntitlementValueObject `json:"values"`
+	CreatedAt   string                       `json:"created_at"`
+	UpdatedAt   string                       `json:"updated_at"`
+	DeletedAt   *string                      `json:"deleted_at"`
+}
+
+type PlanEntitlementsCollection struct {
+	PlanEntitlements []PlanEntitlementObject `json:"plan_entitlements"`
+}
+
+type EntitlementsUpdateInput struct {
+	Entitlements map[string]map[string]any `json:"entitlements"`
+}
+
+type PlanEntitlement struct {
+	PlanEntitlement *PlanEntitlementObject `json:"plan_entitlement"`
+}
+
+type ContractEntitlementValueObject struct {
+	PrivilegeCode string `json:"privilege_code"`
+	Value         any    `json:"value"`
+	PlanValue     any    `json:"plan_value"`
+	Source        string `json:"source"`
+}
+
+type ContractEntitlementObject struct {
+	LagoContractID string                           `json:"lago_contract_id"`
+	FeatureCode    string                           `json:"feature_code"`
+	Source         string                           `json:"source"`
+	Values         []ContractEntitlementValueObject `json:"values"`
+}
+
+type ContractEntitlementsCollection struct {
+	Entitlements []ContractEntitlementObject `json:"entitlements"`
+}
+
+type ContractEntitlement struct {
+	Entitlement *ContractEntitlementObject `json:"entitlement"`
 }
