@@ -149,6 +149,7 @@ type Fee struct {
 	SubTotalExcludingTaxesAmountCents        int    `json:"sub_total_excluding_taxes_amount_cents,omitempty"`
 	SubTotalExcludingTaxesPreciseAmountCents string `json:"sub_total_excluding_taxes_precise_amount_cents,omitempty"`
 	EventsCount                              int    `json:"events_count,omitempty"`
+	ProgressiveBillingCreditAmountCents      *int   `json:"progressive_billing_credit_amount_cents,omitempty"`
 
 	PaymentStatus FeePaymentStatus `json:"payment_status,omitempty"`
 
