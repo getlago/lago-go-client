@@ -22,19 +22,19 @@ func TestCatalogEntitlementRequests(t *testing.T) {
 	ctx := context.Background()
 	contract := Query{"contract_code": "annual"}
 	calls := []call{
-		{"plan create", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10},{"privilege_code":"sso","value":false}]}}`, "plan_entitlement", func(c *Client) error {
+		{"plan create", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10},{"privilege_code":"sso","value":false}]}}`, "entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics", Values: Value([]EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: 10}, {PrivilegeCode: "sso", Value: false}})})
 			return err
 		}},
-		{"plan create without values", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics"}}`, "plan_entitlement", func(c *Client) error {
+		{"plan create without values", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics"}}`, "entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics"})
 			return err
 		}},
-		{"plan set value", "PUT", "/api/v2/plans/standard/entitlements/analytics/values/sso", `{"value":false}`, "plan_entitlement", func(c *Client) error {
+		{"plan set value", "PUT", "/api/v2/plans/standard/entitlements/analytics/values/sso", `{"value":false}`, "entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").UpdateValue(ctx, &PlanEntitlementValueInput{Value: false}, "analytics", "sso")
 			return err
 		}},
-		{"plan remove value", "DELETE", "/api/v2/plans/standard/entitlements/analytics/values/sso", ``, "plan_entitlement", func(c *Client) error {
+		{"plan remove value", "DELETE", "/api/v2/plans/standard/entitlements/analytics/values/sso", ``, "entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").DeleteValue(ctx, "analytics", "sso")
 			return err
 		}},
