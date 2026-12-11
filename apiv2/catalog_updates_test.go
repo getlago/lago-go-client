@@ -14,46 +14,67 @@ type catalogSyncTransport func(*http.Request) (*http.Response, error)
 
 func (f catalogSyncTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-func TestCatalogEntitlementMapsAreWrappedOnce(t *testing.T) {
-	for _, owner := range []string{"plan", "contract"} {
-		t.Run(owner, func(t *testing.T) {
-			responseRoot := "plan_entitlements"
-			expectedMethod := "POST"
-			path := "/api/v2/plans/standard/entitlements"
-			if owner == "contract" {
-				responseRoot = "entitlements"
-				expectedMethod = "PATCH"
-				path = "/api/v2/contracts/customer-1/entitlements"
-			}
+func TestCatalogEntitlementRequests(t *testing.T) {
+	type call struct {
+		name, method, path, body, root string
+		run                            func(*Client) error
+	}
+	ctx := context.Background()
+	contract := Query{"contract_code": "annual"}
+	calls := []call{
+		{"plan create", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10},{"privilege_code":"sso","value":false}]}}`, "plan_entitlement", func(c *Client) error {
+			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics", Values: Value([]EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: 10}, {PrivilegeCode: "sso", Value: false}})})
+			return err
+		}},
+		{"plan create without values", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics"}}`, "plan_entitlement", func(c *Client) error {
+			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics"})
+			return err
+		}},
+		{"plan set value", "PUT", "/api/v2/plans/standard/entitlements/analytics/values/sso", `{"value":false}`, "plan_entitlement", func(c *Client) error {
+			_, err := c.PlanEntitlement("standard").UpdateValue(ctx, &PlanEntitlementValueInput{Value: false}, "analytics", "sso")
+			return err
+		}},
+		{"plan remove value", "DELETE", "/api/v2/plans/standard/entitlements/analytics/values/sso", ``, "plan_entitlement", func(c *Client) error {
+			_, err := c.PlanEntitlement("standard").DeleteValue(ctx, "analytics", "sso")
+			return err
+		}},
+		{"contract create", "POST", "/api/v2/contracts/customer-1/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":"20"}]}}`, "contract_entitlement", func(c *Client) error {
+			_, err := c.ContractEntitlement("customer-1").Create(ctx, &EntitlementCreate{FeatureCode: "analytics", Values: Value([]EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: "20"}})}, contract)
+			return err
+		}},
+		{"contract get", "GET", "/api/v2/contracts/customer-1/entitlements/analytics", ``, "contract_entitlement", func(c *Client) error {
+			_, err := c.ContractEntitlement("customer-1").Get(ctx, "analytics", contract)
+			return err
+		}},
+		{"contract remove plan value", "PATCH", "/api/v2/contracts/customer-1/entitlements/analytics/values/seats", `{"value":null}`, "contract_entitlement", func(c *Client) error {
+			_, err := c.ContractEntitlement("customer-1").PatchValue(ctx, &ContractEntitlementValueInput{Value: Null[any]()}, "analytics", "seats", contract)
+			return err
+		}},
+	}
+	for _, tc := range calls {
+		t.Run(tc.name, func(t *testing.T) {
 			client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
 				body, err := io.ReadAll(r.Body)
 				if err != nil {
 					t.Fatal(err)
 				}
-				if r.Method != expectedMethod || r.URL.Path != path {
+				if r.Method != tc.method || r.URL.Path != tc.path {
 					t.Fatalf("unexpected request: %s %s", r.Method, r.URL)
 				}
-				var sent map[string]any
-				if err := json.Unmarshal(body, &sent); err != nil {
-					t.Fatal(err)
-				}
-				if !reflect.DeepEqual(sent, map[string]any{"entitlements": map[string]any{"analytics": map[string]any{"seats": float64(10), "sso": false}}}) {
+				if tc.body == "" {
+					if len(body) != 0 {
+						t.Fatalf("unexpected body: %s", body)
+					}
+				} else if !jsonEqual(t, body, []byte(tc.body)) {
 					t.Fatalf("unexpected body: %s", body)
 				}
-				if owner == "contract" && r.URL.Query().Get("contract_code") != "annual" {
+				if strings.HasPrefix(tc.path, "/api/v2/contracts/") && r.URL.Query().Get("contract_code") != "annual" {
 					t.Fatal("missing contract code")
 				}
-				return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(`{"` + responseRoot + `":[]}`)), Request: r}, nil
+				return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(`{"` + tc.root + `":{"feature_code":"analytics"}}`)), Request: r}, nil
 			})})
-			input := &EntitlementsUpdateInput{Entitlements: map[string]map[string]any{"analytics": {"seats": 10, "sso": false}}}
-			if owner == "plan" {
-				if _, err := client.PlanEntitlement("standard").Replace(context.Background(), input); err != nil {
-					t.Fatal(err)
-				}
-			} else {
-				if _, err := client.ContractEntitlement("customer-1").Update(context.Background(), input, Query{"contract_code": "annual"}); err != nil {
-					t.Fatal(err)
-				}
+			if err := tc.run(client); err != nil {
+				t.Fatal(err)
 			}
 		})
 	}

@@ -1,6 +1,6 @@
 # API v2 (beta)
 
-The Go client supports all 210 operations in the [v2 OpenAPI specification at commit
+The Go client supports all 214 operations in the [v2 OpenAPI specification at commit
 `7991669`](https://github.com/getlago/lago-openapi/blob/7991669dbcb1b97b6fa841b1e8114efe97d0a9b3/openapi-lagov2.yaml).
 
 ## Configure the client
@@ -191,24 +191,27 @@ Only operations present in the pinned v2 specification are exposed.
 ## Tests
 
 Run the existing mocked test suite with `go test ./...`. The v2 tests use local mock HTTP servers
-and cover every documented operation and all 241 schema samples.
+and cover every documented operation and all 243 schema samples.
 
 ## Features, entitlements, wallets, and alerts
 
 ```go
 _, err := client.Feature().Get(ctx, "analytics", lagov2.Query{"expands": []string{"privileges"}})
 _, err = client.FeaturePrivilege("analytics").GetList(ctx)
-_, err = client.PlanEntitlement("standard").Replace(ctx, &lagov2.EntitlementsUpdateInput{
-    Entitlements: map[string]map[string]any{"analytics": {"seats": 10}},
+_, err = client.PlanEntitlement("standard").Create(ctx, &lagov2.EntitlementCreate{
+    FeatureCode: "analytics",
+    Values: lagov2.Value([]lagov2.EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: 10}}),
 })
-_, err = client.ContractEntitlement("contract-123").Update(ctx, &lagov2.EntitlementsUpdateInput{
-    Entitlements: map[string]map[string]any{"analytics": {"seats": 20}},
-}, lagov2.Query{"contract_code": "annual"})
+_, err = client.PlanEntitlement("standard").UpdateValue(ctx, &lagov2.PlanEntitlementValueInput{Value: 20}, "analytics", "seats")
+_, err = client.PlanEntitlement("standard").DeleteValue(ctx, "analytics", "seats")
+_, err = client.ContractEntitlement("contract-123").PatchValue(ctx, &lagov2.ContractEntitlementValueInput{Value: lagov2.Value[any](30)},
+    "analytics", "seats", lagov2.Query{"contract_code": "annual"})
+_, err = client.ContractEntitlement("contract-123").Delete(ctx, "analytics", lagov2.Query{"contract_code": "annual"})
 _, err = client.ContractWalletTransaction("contract-123", "prepaid").GetList(ctx,
     lagov2.Query{"contract_code": "annual"})
 ```
 
-Entitlement changes take the full `EntitlementsUpdateInput` envelope. Wallet create and update methods take resource attributes, like other resources.
+Each entitlement call changes one feature or one privilege value. `Create` grants a feature with optional values, `UpdateValue` and `PatchValue` set one value, and `DeleteValue` removes it. On a contract, `ContractEntitlementValueInput{Value: lagov2.Null[any]()}` sends `null`, which removes the plan value for this contract. An unset `Value` is omitted, and the API refuses the request. `DeleteValue` on a contract resets the value to the plan value. Wallet create and update methods take resource attributes, like other resources.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.

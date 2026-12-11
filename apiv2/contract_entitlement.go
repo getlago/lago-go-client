@@ -15,28 +15,55 @@ func (r *ContractEntitlementService) GetList(ctx context.Context, options ...Que
 	return &result, nil
 }
 
-// Update calls PATCH /contracts/{contract_external_id}/entitlements.
-func (r *ContractEntitlementService) Update(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]ContractEntitlementObject, error) {
-	var result ContractEntitlementsCollection
-	if err := r.client.request(ctx, "PATCH", "/contracts/{contract_external_id}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.Entitlements, nil
-}
-
-// Delete calls DELETE /contracts/{contract_external_id}/entitlements/{code}.
-func (r *ContractEntitlementService) Delete(ctx context.Context, code string, options ...Query) (*ContractEntitlementObject, error) {
+// Create calls POST /contracts/{contract_external_id}/entitlements.
+func (r *ContractEntitlementService) Create(ctx context.Context, input *EntitlementCreate, options ...Query) (*ContractEntitlementObject, error) {
 	var result ContractEntitlement
-	if err := r.client.request(ctx, "DELETE", "/contracts/{contract_external_id}/entitlements/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), nil, &result); err != nil {
+	if err := r.client.request(ctx, "POST", "/contracts/{contract_external_id}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"entitlement": input}, &result); err != nil {
 		return nil, err
 	}
 	return result.Entitlement, nil
 }
 
-// DeletePrivilege calls DELETE /contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}.
-func (r *ContractEntitlementService) DeletePrivilege(ctx context.Context, code string, privilegeCode string, options ...Query) (*ContractEntitlementObject, error) {
+// Get calls GET /contracts/{contract_external_id}/entitlements/{feature_code}.
+func (r *ContractEntitlementService) Get(ctx context.Context, featureCode string, options ...Query) (*ContractEntitlementObject, error) {
 	var result ContractEntitlement
-	if err := r.client.request(ctx, "DELETE", "/contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}", r.identifiers(map[string]string{"code": code, "privilege_code": privilegeCode}), mergeQuery(options), nil, &result); err != nil {
+	if err := r.client.request(ctx, "GET", "/contracts/{contract_external_id}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
+		return nil, err
+	}
+	return result.Entitlement, nil
+}
+
+// Delete calls DELETE /contracts/{contract_external_id}/entitlements/{feature_code}.
+func (r *ContractEntitlementService) Delete(ctx context.Context, featureCode string, options ...Query) (*ContractEntitlementObject, error) {
+	var result ContractEntitlement
+	if err := r.client.request(ctx, "DELETE", "/contracts/{contract_external_id}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
+		return nil, err
+	}
+	return result.Entitlement, nil
+}
+
+// UpdateValue calls PUT /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *ContractEntitlementService) UpdateValue(ctx context.Context, input *ContractEntitlementValueInput, featureCode string, privilegeCode string, options ...Query) (*ContractEntitlementObject, error) {
+	var result ContractEntitlement
+	if err := r.client.request(ctx, "PUT", "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
+		return nil, err
+	}
+	return result.Entitlement, nil
+}
+
+// PatchValue calls PATCH /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *ContractEntitlementService) PatchValue(ctx context.Context, input *ContractEntitlementValueInput, featureCode string, privilegeCode string, options ...Query) (*ContractEntitlementObject, error) {
+	var result ContractEntitlement
+	if err := r.client.request(ctx, "PATCH", "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
+		return nil, err
+	}
+	return result.Entitlement, nil
+}
+
+// DeleteValue calls DELETE /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *ContractEntitlementService) DeleteValue(ctx context.Context, featureCode string, privilegeCode string, options ...Query) (*ContractEntitlementObject, error) {
+	var result ContractEntitlement
+	if err := r.client.request(ctx, "DELETE", "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
 	return result.Entitlement, nil

@@ -15,46 +15,55 @@ func (r *PlanEntitlementService) GetList(ctx context.Context, options ...Query) 
 	return &result, nil
 }
 
-// Replace calls POST /plans/{plan_code}/entitlements.
-func (r *PlanEntitlementService) Replace(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]PlanEntitlementObject, error) {
-	var result PlanEntitlementsCollection
-	if err := r.client.request(ctx, "POST", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.PlanEntitlements, nil
-}
-
-// Update calls PATCH /plans/{plan_code}/entitlements.
-func (r *PlanEntitlementService) Update(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]PlanEntitlementObject, error) {
-	var result PlanEntitlementsCollection
-	if err := r.client.request(ctx, "PATCH", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.PlanEntitlements, nil
-}
-
-// Get calls GET /plans/{plan_code}/entitlements/{code}.
-func (r *PlanEntitlementService) Get(ctx context.Context, code string, options ...Query) (*PlanEntitlementObject, error) {
+// Create calls POST /plans/{plan_code}/entitlements.
+func (r *PlanEntitlementService) Create(ctx context.Context, input *EntitlementCreate, options ...Query) (*PlanEntitlementObject, error) {
 	var result PlanEntitlement
-	if err := r.client.request(ctx, "GET", "/plans/{plan_code}/entitlements/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), nil, &result); err != nil {
+	if err := r.client.request(ctx, "POST", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"entitlement": input}, &result); err != nil {
 		return nil, err
 	}
 	return result.PlanEntitlement, nil
 }
 
-// Delete calls DELETE /plans/{plan_code}/entitlements/{code}.
-func (r *PlanEntitlementService) Delete(ctx context.Context, code string, options ...Query) (*PlanEntitlementObject, error) {
+// Get calls GET /plans/{plan_code}/entitlements/{feature_code}.
+func (r *PlanEntitlementService) Get(ctx context.Context, featureCode string, options ...Query) (*PlanEntitlementObject, error) {
 	var result PlanEntitlement
-	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{code}", r.identifiers(map[string]string{"code": code}), mergeQuery(options), nil, &result); err != nil {
+	if err := r.client.request(ctx, "GET", "/plans/{plan_code}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
 	return result.PlanEntitlement, nil
 }
 
-// DeletePrivilege calls DELETE /plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}.
-func (r *PlanEntitlementService) DeletePrivilege(ctx context.Context, code string, privilegeCode string, options ...Query) (*PlanEntitlementObject, error) {
+// Delete calls DELETE /plans/{plan_code}/entitlements/{feature_code}.
+func (r *PlanEntitlementService) Delete(ctx context.Context, featureCode string, options ...Query) (*PlanEntitlementObject, error) {
 	var result PlanEntitlement
-	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}", r.identifiers(map[string]string{"code": code, "privilege_code": privilegeCode}), mergeQuery(options), nil, &result); err != nil {
+	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
+		return nil, err
+	}
+	return result.PlanEntitlement, nil
+}
+
+// UpdateValue calls PUT /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *PlanEntitlementService) UpdateValue(ctx context.Context, input *PlanEntitlementValueInput, featureCode string, privilegeCode string, options ...Query) (*PlanEntitlementObject, error) {
+	var result PlanEntitlement
+	if err := r.client.request(ctx, "PUT", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
+		return nil, err
+	}
+	return result.PlanEntitlement, nil
+}
+
+// PatchValue calls PATCH /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *PlanEntitlementService) PatchValue(ctx context.Context, input *PlanEntitlementValueInput, featureCode string, privilegeCode string, options ...Query) (*PlanEntitlementObject, error) {
+	var result PlanEntitlement
+	if err := r.client.request(ctx, "PATCH", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
+		return nil, err
+	}
+	return result.PlanEntitlement, nil
+}
+
+// DeleteValue calls DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
+func (r *PlanEntitlementService) DeleteValue(ctx context.Context, featureCode string, privilegeCode string, options ...Query) (*PlanEntitlementObject, error) {
+	var result PlanEntitlement
+	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
 	return result.PlanEntitlement, nil

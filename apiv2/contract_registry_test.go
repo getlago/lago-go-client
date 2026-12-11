@@ -971,44 +971,68 @@ var operationCalls = map[string]func(*Client, context.Context, any, Query, map[s
 	"findAllPlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.PlanEntitlement(ids["plan_code"]).GetList(ctx, query)
 	},
-	"replacePlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		typed, err := decodeOperationInput[*EntitlementsUpdateInput](input)
+	"createPlanEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*EntitlementCreate](input)
 		if err != nil {
 			return nil, err
 		}
-		return c.PlanEntitlement(ids["plan_code"]).Replace(ctx, typed, query)
-	},
-	"updatePlanEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		typed, err := decodeOperationInput[*EntitlementsUpdateInput](input)
-		if err != nil {
-			return nil, err
-		}
-		return c.PlanEntitlement(ids["plan_code"]).Update(ctx, typed, query)
+		return c.PlanEntitlement(ids["plan_code"]).Create(ctx, typed, query)
 	},
 	"findPlanEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanEntitlement(ids["plan_code"]).Get(ctx, ids["code"], query)
+		return c.PlanEntitlement(ids["plan_code"]).Get(ctx, ids["feature_code"], query)
 	},
 	"destroyPlanEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanEntitlement(ids["plan_code"]).Delete(ctx, ids["code"], query)
+		return c.PlanEntitlement(ids["plan_code"]).Delete(ctx, ids["feature_code"], query)
 	},
-	"destroyPlanEntitlementPrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.PlanEntitlement(ids["plan_code"]).DeletePrivilege(ctx, ids["code"], ids["privilege_code"], query)
+	"updatePlanEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*PlanEntitlementValueInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanEntitlement(ids["plan_code"]).UpdateValue(ctx, typed, ids["feature_code"], ids["privilege_code"], query)
+	},
+	"patchPlanEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*PlanEntitlementValueInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.PlanEntitlement(ids["plan_code"]).PatchValue(ctx, typed, ids["feature_code"], ids["privilege_code"], query)
+	},
+	"destroyPlanEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.PlanEntitlement(ids["plan_code"]).DeleteValue(ctx, ids["feature_code"], ids["privilege_code"], query)
 	},
 	"findAllContractEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
 		return c.ContractEntitlement(ids["contract_external_id"]).GetList(ctx, query)
 	},
-	"updateContractEntitlements": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		typed, err := decodeOperationInput[*EntitlementsUpdateInput](input)
+	"createContractEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*EntitlementCreate](input)
 		if err != nil {
 			return nil, err
 		}
-		return c.ContractEntitlement(ids["contract_external_id"]).Update(ctx, typed, query)
+		return c.ContractEntitlement(ids["contract_external_id"]).Create(ctx, typed, query)
+	},
+	"findContractEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).Get(ctx, ids["feature_code"], query)
 	},
 	"destroyContractEntitlement": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractEntitlement(ids["contract_external_id"]).Delete(ctx, ids["code"], query)
+		return c.ContractEntitlement(ids["contract_external_id"]).Delete(ctx, ids["feature_code"], query)
 	},
-	"destroyContractEntitlementPrivilege": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
-		return c.ContractEntitlement(ids["contract_external_id"]).DeletePrivilege(ctx, ids["code"], ids["privilege_code"], query)
+	"updateContractEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*ContractEntitlementValueInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractEntitlement(ids["contract_external_id"]).UpdateValue(ctx, typed, ids["feature_code"], ids["privilege_code"], query)
+	},
+	"patchContractEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		typed, err := decodeOperationInput[*ContractEntitlementValueInput](input)
+		if err != nil {
+			return nil, err
+		}
+		return c.ContractEntitlement(ids["contract_external_id"]).PatchValue(ctx, typed, ids["feature_code"], ids["privilege_code"], query)
+	},
+	"destroyContractEntitlementValue": func(c *Client, ctx context.Context, input any, query Query, ids map[string]string) (any, error) {
+		return c.ContractEntitlement(ids["contract_external_id"]).DeleteValue(ctx, ids["feature_code"], ids["privilege_code"], query)
 	},
 }
 
@@ -1248,11 +1272,13 @@ var schemaFactories = map[string]func() any{
 	"PlanEntitlementValueObject":          func() any { return new(PlanEntitlementValueObject) },
 	"PlanEntitlementObject":               func() any { return new(PlanEntitlementObject) },
 	"PlanEntitlementsCollection":          func() any { return new(PlanEntitlementsCollection) },
-	"EntitlementsUpdateInput":             func() any { return new(EntitlementsUpdateInput) },
+	"EntitlementCreateInput":              func() any { return new(EntitlementCreateInput) },
+	"PlanEntitlementValueInput":           func() any { return new(PlanEntitlementValueInput) },
 	"PlanEntitlement":                     func() any { return new(PlanEntitlement) },
 	"ContractEntitlementValueObject":      func() any { return new(ContractEntitlementValueObject) },
 	"ContractEntitlementObject":           func() any { return new(ContractEntitlementObject) },
 	"ContractEntitlementsCollection":      func() any { return new(ContractEntitlementsCollection) },
+	"ContractEntitlementValueInput":       func() any { return new(ContractEntitlementValueInput) },
 	"ContractEntitlement":                 func() any { return new(ContractEntitlement) },
 }
 
