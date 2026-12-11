@@ -22,31 +22,31 @@ func TestCatalogEntitlementRequests(t *testing.T) {
 	ctx := context.Background()
 	contract := Query{"contract_code": "annual"}
 	calls := []call{
-		{"plan create", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10},{"privilege_code":"sso","value":false}]}}`, "entitlement", func(c *Client) error {
+		{"plan create", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10},{"privilege_code":"sso","value":false}]}}`, "plan_entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics", Values: Value([]EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: 10}, {PrivilegeCode: "sso", Value: false}})})
 			return err
 		}},
-		{"plan create without values", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics"}}`, "entitlement", func(c *Client) error {
+		{"plan create without values", "POST", "/api/v2/plans/standard/entitlements", `{"entitlement":{"feature_code":"analytics"}}`, "plan_entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").Create(ctx, &EntitlementCreate{FeatureCode: "analytics"})
 			return err
 		}},
-		{"plan set value", "PUT", "/api/v2/plans/standard/entitlements/analytics/values/sso", `{"value":false}`, "entitlement", func(c *Client) error {
+		{"plan set value", "PUT", "/api/v2/plans/standard/entitlements/analytics/values/sso", `{"value":false}`, "plan_entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").UpdateValue(ctx, &PlanEntitlementValueInput{Value: false}, "analytics", "sso")
 			return err
 		}},
-		{"plan remove value", "DELETE", "/api/v2/plans/standard/entitlements/analytics/values/sso", ``, "entitlement", func(c *Client) error {
+		{"plan remove value", "DELETE", "/api/v2/plans/standard/entitlements/analytics/values/sso", ``, "plan_entitlement", func(c *Client) error {
 			_, err := c.PlanEntitlement("standard").DeleteValue(ctx, "analytics", "sso")
 			return err
 		}},
-		{"contract create", "POST", "/api/v2/contracts/customer-1/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":"20"}]}}`, "entitlement", func(c *Client) error {
+		{"contract create", "POST", "/api/v2/contracts/customer-1/entitlements", `{"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":"20"}]}}`, "contract_entitlement", func(c *Client) error {
 			_, err := c.ContractEntitlement("customer-1").Create(ctx, &EntitlementCreate{FeatureCode: "analytics", Values: Value([]EntitlementCreateValuesItem{{PrivilegeCode: "seats", Value: "20"}})}, contract)
 			return err
 		}},
-		{"contract get", "GET", "/api/v2/contracts/customer-1/entitlements/analytics", ``, "entitlement", func(c *Client) error {
+		{"contract get", "GET", "/api/v2/contracts/customer-1/entitlements/analytics", ``, "contract_entitlement", func(c *Client) error {
 			_, err := c.ContractEntitlement("customer-1").Get(ctx, "analytics", contract)
 			return err
 		}},
-		{"contract remove plan value", "PATCH", "/api/v2/contracts/customer-1/entitlements/analytics/values/seats", `{"value":null}`, "entitlement", func(c *Client) error {
+		{"contract remove plan value", "PATCH", "/api/v2/contracts/customer-1/entitlements/analytics/values/seats", `{"value":null}`, "contract_entitlement", func(c *Client) error {
 			_, err := c.ContractEntitlement("customer-1").PatchValue(ctx, &ContractEntitlementValueInput{Value: Null[any]()}, "analytics", "seats", contract)
 			return err
 		}},

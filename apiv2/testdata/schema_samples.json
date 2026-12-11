@@ -233,13 +233,13 @@
   "ContractAlertUpdateInput": {"alert":{"name":"Usage warning"}},
   "PlanEntitlementValueObject": {"privilege_code":"seats","value":10},
   "PlanEntitlementObject": {"lago_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","plan_code":"standard","feature_code":"analytics","values":[],"created_at":"2022-04-29T08:59:51.123456Z","updated_at":"2022-04-29T08:59:51.123456Z","deleted_at":null},
-  "PlanEntitlementsCollection": {"entitlements":[]},
+  "PlanEntitlementsCollection": {"plan_entitlements":[]},
   "EntitlementCreateInput": {"entitlement":{"feature_code":"analytics","values":[{"privilege_code":"seats","value":10}]}},
   "PlanEntitlementValueInput": {"value":10},
-  "PlanEntitlement": {"entitlement":{"lago_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","plan_code":"standard","feature_code":"analytics","values":[],"created_at":"2022-04-29T08:59:51.123456Z","updated_at":"2022-04-29T08:59:51.123456Z","deleted_at":null}},
+  "PlanEntitlement": {"plan_entitlement":{"lago_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","plan_code":"standard","feature_code":"analytics","values":[],"created_at":"2022-04-29T08:59:51.123456Z","updated_at":"2022-04-29T08:59:51.123456Z","deleted_at":null}},
   "ContractEntitlementValueObject": {"privilege_code":"seats","value":10,"plan_value":10,"source":"plan"},
   "ContractEntitlementObject": {"lago_contract_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","feature_code":"analytics","source":"plan","values":[]},
-  "ContractEntitlementsCollection": {"entitlements":[]},
-  "ContractEntitlement": {"entitlement":{"lago_contract_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","feature_code":"analytics","source":"plan","values":[]}},
+  "ContractEntitlementsCollection": {"contract_entitlements":[]},
+  "ContractEntitlement": {"contract_entitlement":{"lago_contract_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","feature_code":"analytics","source":"plan","values":[]}},
   "ContractEntitlementValueInput": {"value":null}
 }

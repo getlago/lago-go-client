@@ -21,7 +21,7 @@ func (r *PlanEntitlementService) Create(ctx context.Context, input *EntitlementC
 	if err := r.client.request(ctx, "POST", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), map[string]any{"entitlement": input}, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }
 
 // Get calls GET /plans/{plan_code}/entitlements/{feature_code}.
@@ -30,7 +30,7 @@ func (r *PlanEntitlementService) Get(ctx context.Context, featureCode string, op
 	if err := r.client.request(ctx, "GET", "/plans/{plan_code}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }
 
 // Delete calls DELETE /plans/{plan_code}/entitlements/{feature_code}.
@@ -39,7 +39,7 @@ func (r *PlanEntitlementService) Delete(ctx context.Context, featureCode string,
 	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{feature_code}", r.identifiers(map[string]string{"feature_code": featureCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }
 
 // UpdateValue calls PUT /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
@@ -48,7 +48,7 @@ func (r *PlanEntitlementService) UpdateValue(ctx context.Context, input *PlanEnt
 	if err := r.client.request(ctx, "PUT", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }
 
 // PatchValue calls PATCH /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
@@ -57,7 +57,7 @@ func (r *PlanEntitlementService) PatchValue(ctx context.Context, input *PlanEnti
 	if err := r.client.request(ctx, "PATCH", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), input, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }
 
 // DeleteValue calls DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}.
@@ -66,5 +66,5 @@ func (r *PlanEntitlementService) DeleteValue(ctx context.Context, featureCode st
 	if err := r.client.request(ctx, "DELETE", "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}", r.identifiers(map[string]string{"feature_code": featureCode, "privilege_code": privilegeCode}), mergeQuery(options), nil, &result); err != nil {
 		return nil, err
 	}
-	return result.Entitlement, nil
+	return result.PlanEntitlement, nil
 }

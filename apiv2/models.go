@@ -2694,7 +2694,7 @@ type PlanEntitlementObject struct {
 }
 
 type PlanEntitlementsCollection struct {
-	Entitlements []PlanEntitlementObject `json:"entitlements"`
+	PlanEntitlements []PlanEntitlementObject `json:"plan_entitlements"`
 }
 
 type EntitlementCreateValuesItem struct {
@@ -2716,7 +2716,7 @@ type PlanEntitlementValueInput struct {
 }
 
 type PlanEntitlement struct {
-	Entitlement *PlanEntitlementObject `json:"entitlement"`
+	PlanEntitlement *PlanEntitlementObject `json:"plan_entitlement"`
 }
 
 type ContractEntitlementValueObject struct {
@@ -2734,11 +2734,11 @@ type ContractEntitlementObject struct {
 }
 
 type ContractEntitlementsCollection struct {
-	Entitlements []ContractEntitlementObject `json:"entitlements"`
+	Entitlements []ContractEntitlementObject `json:"contract_entitlements"`
 }
 
 type ContractEntitlement struct {
-	Entitlement *ContractEntitlementObject `json:"entitlement"`
+	Entitlement *ContractEntitlementObject `json:"contract_entitlement"`
 }
 
 type ContractEntitlementValueInput struct {
