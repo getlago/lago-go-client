@@ -2697,8 +2697,22 @@ type PlanEntitlementsCollection struct {
 	PlanEntitlements []PlanEntitlementObject `json:"plan_entitlements"`
 }
 
-type EntitlementsUpdateInput struct {
-	Entitlements map[string]map[string]any `json:"entitlements"`
+type EntitlementCreateValuesItem struct {
+	PrivilegeCode string `json:"privilege_code"`
+	Value         any    `json:"value"`
+}
+
+type EntitlementCreate struct {
+	FeatureCode string                                  `json:"feature_code"`
+	Values      Optional[[]EntitlementCreateValuesItem] `json:"values,omitzero"`
+}
+
+type EntitlementCreateInput struct {
+	Entitlement *EntitlementCreate `json:"entitlement"`
+}
+
+type PlanEntitlementValueInput struct {
+	Value any `json:"value"`
 }
 
 type PlanEntitlement struct {
@@ -2725,4 +2739,8 @@ type ContractEntitlementsCollection struct {
 
 type ContractEntitlement struct {
 	Entitlement *ContractEntitlementObject `json:"entitlement"`
+}
+
+type ContractEntitlementValueInput struct {
+	Value any `json:"value"`
 }
