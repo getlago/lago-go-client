@@ -204,14 +204,14 @@ _, err = client.PlanEntitlement("standard").Create(ctx, &lagov2.EntitlementCreat
 })
 _, err = client.PlanEntitlement("standard").UpdateValue(ctx, &lagov2.PlanEntitlementValueInput{Value: 20}, "analytics", "seats")
 _, err = client.PlanEntitlement("standard").DeleteValue(ctx, "analytics", "seats")
-_, err = client.ContractEntitlement("contract-123").PatchValue(ctx, &lagov2.ContractEntitlementValueInput{Value: 30},
+_, err = client.ContractEntitlement("contract-123").PatchValue(ctx, &lagov2.ContractEntitlementValueInput{Value: lagov2.Value[any](30)},
     "analytics", "seats", lagov2.Query{"contract_code": "annual"})
 _, err = client.ContractEntitlement("contract-123").Delete(ctx, "analytics", lagov2.Query{"contract_code": "annual"})
 _, err = client.ContractWalletTransaction("contract-123", "prepaid").GetList(ctx,
     lagov2.Query{"contract_code": "annual"})
 ```
 
-Each entitlement call changes one feature or one privilege value. `Create` grants a feature with optional values, `UpdateValue` and `PatchValue` set one value, and `DeleteValue` removes it. On a contract, a nil `ContractEntitlementValueInput.Value` sends `null`, which removes the plan value for this contract. `DeleteValue` on a contract resets the value to the plan value. Wallet create and update methods take resource attributes, like other resources.
+Each entitlement call changes one feature or one privilege value. `Create` grants a feature with optional values, `UpdateValue` and `PatchValue` set one value, and `DeleteValue` removes it. On a contract, `ContractEntitlementValueInput{Value: lagov2.Null[any]()}` sends `null`, which removes the plan value for this contract. An unset `Value` is omitted, and the API refuses the request. `DeleteValue` on a contract resets the value to the plan value. Wallet create and update methods take resource attributes, like other resources.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.

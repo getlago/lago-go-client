@@ -47,7 +47,7 @@ func TestCatalogEntitlementRequests(t *testing.T) {
 			return err
 		}},
 		{"contract remove plan value", "PATCH", "/api/v2/contracts/customer-1/entitlements/analytics/values/seats", `{"value":null}`, "entitlement", func(c *Client) error {
-			_, err := c.ContractEntitlement("customer-1").PatchValue(ctx, &ContractEntitlementValueInput{}, "analytics", "seats", contract)
+			_, err := c.ContractEntitlement("customer-1").PatchValue(ctx, &ContractEntitlementValueInput{Value: Null[any]()}, "analytics", "seats", contract)
 			return err
 		}},
 	}

@@ -2742,5 +2742,5 @@ type ContractEntitlement struct {
 }
 
 type ContractEntitlementValueInput struct {
-	Value any `json:"value"`
+	Value Optional[any] `json:"value,omitzero"`
 }
