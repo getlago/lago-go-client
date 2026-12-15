@@ -58,7 +58,7 @@ func TestOpenAPIOperations(t *testing.T) {
 	readFixture(t, "operations.json", &fixture)
 	var samples map[string]json.RawMessage
 	readFixture(t, "schema_samples.json", &samples)
-	if fixture.Revision != OpenAPIRevision || len(fixture.Operations) != 210 || len(operationCalls) != 210 {
+	if fixture.Revision != OpenAPIRevision || len(fixture.Operations) != 214 || len(operationCalls) != 214 {
 		t.Fatal("incomplete OpenAPI operation coverage")
 	}
 	for _, op := range fixture.Operations {
@@ -159,7 +159,7 @@ func TestOpenAPIOperations(t *testing.T) {
 func TestOpenAPISchemaSamples(t *testing.T) {
 	var samples map[string]json.RawMessage
 	readFixture(t, "schema_samples.json", &samples)
-	if len(samples) != 241 || len(schemaFactories) != 241 {
+	if len(samples) != 243 || len(schemaFactories) != 243 {
 		t.Fatal("incomplete schema coverage")
 	}
 	for name, sample := range samples {

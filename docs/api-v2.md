@@ -191,24 +191,25 @@ Only operations present in the pinned v2 specification are exposed.
 ## Tests
 
 Run the existing mocked test suite with `go test ./...`. The v2 tests use local mock HTTP servers
-and cover every documented operation and all 241 schema samples.
+and cover every documented operation and all 243 schema samples.
 
 ## Features, entitlements, wallets, and alerts
 
 ```go
 _, err := client.Feature().Get(ctx, "analytics", lagov2.Query{"expands": []string{"privileges"}})
 _, err = client.FeaturePrivilege("analytics").GetList(ctx)
-_, err = client.PlanEntitlement("standard").Replace(ctx, &lagov2.EntitlementsUpdateInput{
-    Entitlements: map[string]map[string]any{"analytics": {"seats": 10}},
+_, err = client.PlanEntitlement("standard").Create(ctx, &lagov2.EntitlementCreate{
+    FeatureCode: "analytics",
+    Values:      []lagov2.EntitlementCreateValue{{PrivilegeCode: "seats", Value: 10}},
 })
-_, err = client.ContractEntitlement("contract-123").Update(ctx, &lagov2.EntitlementsUpdateInput{
-    Entitlements: map[string]map[string]any{"analytics": {"seats": 20}},
-}, lagov2.Query{"contract_code": "annual"})
+_, err = client.ContractEntitlement("contract-123").UpdateValue(ctx,
+    &lagov2.ContractEntitlementValueInput{Value: 20}, "analytics", "seats",
+    lagov2.Query{"contract_code": "annual"})
 _, err = client.ContractWalletTransaction("contract-123", "prepaid").GetList(ctx,
     lagov2.Query{"contract_code": "annual"})
 ```
 
-Entitlement changes take the full `EntitlementsUpdateInput` envelope. Wallet create and update methods take resource attributes, like other resources.
+An entitlement grants one feature: `Create` adds it, `UpdateValue`, `PatchValue` and `DeleteValue` change one privilege value, and `Delete` removes it. `Replace`, `Update` and `DeletePrivilege` are deprecated: the API no longer serves the whole-map routes, and `DeletePrivilege` calls `DeleteValue`. Wallet create and update methods take resource attributes, like other resources.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
@@ -221,7 +222,7 @@ Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
 ## Typed inputs and response errors
 
 Methods take typed resource attributes, such as `*TaxUpdate`, and add the request root once.
-Pass the full typed envelope only for operations such as `EntitlementsUpdateInput` that expose it explicitly.
+Pass the full typed envelope only for operations whose body has no root, such as the entitlement value inputs.
 
 `ResponseDecodeError` retains the HTTP status, URL, headers, raw body, and parsing error.
 Missing response roots and unexpected empty responses return this error. Pending document downloads (HTTP 202) return `nil` without an error.
