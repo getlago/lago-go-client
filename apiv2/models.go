@@ -2721,10 +2721,10 @@ type ContractEntitlementObject struct {
 }
 
 type ContractEntitlementsCollection struct {
-	Entitlements []ContractEntitlementObject `json:"entitlements"`
+	Entitlements []ContractEntitlementObject `json:"contract_entitlements"`
 	Meta         *CursorPaginationMeta       `json:"meta,omitempty"`
 }
 
 type ContractEntitlement struct {
-	Entitlement *ContractEntitlementObject `json:"entitlement"`
+	Entitlement *ContractEntitlementObject `json:"contract_entitlement"`
 }

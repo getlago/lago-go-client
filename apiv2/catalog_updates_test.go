@@ -21,7 +21,7 @@ func TestCatalogEntitlementMapsAreWrappedOnce(t *testing.T) {
 			expectedMethod := "POST"
 			path := "/api/v2/plans/standard/entitlements"
 			if owner == "contract" {
-				responseRoot = "entitlements"
+				responseRoot = "contract_entitlements"
 				expectedMethod = "PATCH"
 				path = "/api/v2/contracts/customer-1/entitlements"
 			}
@@ -126,11 +126,34 @@ func TestCatalogEntitlementListsArePaginated(t *testing.T) {
 		t.Fatalf("unexpected plan meta: %+v", plans.Meta)
 	}
 
-	contracts, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("entitlements")).ContractEntitlement("contract-1").GetList(context.Background(), query)
+	contracts, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("contract_entitlements")).ContractEntitlement("contract-1").GetList(context.Background(), query)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if contracts.Meta == nil || contracts.Meta.NextCursor == nil || *contracts.Meta.NextCursor != "cursor-2" {
 		t.Fatalf("unexpected contract meta: %+v", contracts.Meta)
+	}
+}
+
+func TestContractEntitlementListParsesSpecResponse(t *testing.T) {
+	// Response shape of the findAllContractEntitlements example in lago-openapi.
+	body := `{"contract_entitlements":[{"lago_contract_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","feature_code":"analytics","source":"plan","values":[{"privilege_code":"seats","value":20,"plan_value":10,"source":"contract"}]}],"meta":{"next_cursor":null,"prev_cursor":null}}`
+	client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
+	})})
+
+	list, err := client.ContractEntitlement("contract_123").GetList(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(list.Entitlements) != 1 {
+		t.Fatalf("expected one entitlement, got %+v", list.Entitlements)
+	}
+	got := list.Entitlements[0]
+	if got.FeatureCode != "analytics" || got.Source != "plan" || len(got.Values) != 1 || got.Values[0].PrivilegeCode != "seats" || got.Values[0].Source != "contract" {
+		t.Fatalf("unexpected entitlement: %+v", got)
+	}
+	if list.Meta == nil || list.Meta.NextCursor != nil {
+		t.Fatalf("unexpected meta: %+v", list.Meta)
 	}
 }
