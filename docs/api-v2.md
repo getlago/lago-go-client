@@ -213,7 +213,7 @@ Entitlement changes take the full `EntitlementsUpdateInput` envelope. Wallet cre
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
 Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
-Privilege, entitlement, and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, and contract-alert lists use cursor pagination.
+Privilege and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, contract-alert, plan entitlement and contract entitlement lists use cursor pagination.
 
 Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
 Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).

@@ -2356,7 +2356,7 @@ type WebhookEndpointObject struct {
 
 type WebhookEndpointsPaginated struct {
 	WebhookEndpoints []WebhookEndpointObject `json:"webhook_endpoints"`
-	Meta             *CursorPaginationMeta   `json:"meta"`
+	Meta             *CursorPaginationMeta   `json:"meta,omitempty"`
 }
 
 type WebhookEndpointBaseInput struct {
@@ -2695,6 +2695,7 @@ type PlanEntitlementObject struct {
 
 type PlanEntitlementsCollection struct {
 	PlanEntitlements []PlanEntitlementObject `json:"plan_entitlements"`
+	Meta             *CursorPaginationMeta   `json:"meta,omitempty"`
 }
 
 type EntitlementsUpdateInput struct {
@@ -2721,6 +2722,7 @@ type ContractEntitlementObject struct {
 
 type ContractEntitlementsCollection struct {
 	Entitlements []ContractEntitlementObject `json:"entitlements"`
+	Meta         *CursorPaginationMeta       `json:"meta,omitempty"`
 }
 
 type ContractEntitlement struct {

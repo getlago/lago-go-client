@@ -105,3 +105,32 @@ func TestCatalogUsageSegmentsAndRemovedContractFields(t *testing.T) {
 		}
 	}
 }
+
+func TestCatalogEntitlementListsArePaginated(t *testing.T) {
+	transport := func(root string) *http.Client {
+		return &http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+			if r.Method != "GET" || r.URL.Query().Get("limit") != "2" || r.URL.Query().Get("after") != "cursor-1" {
+				t.Fatalf("unexpected request: %s %s", r.Method, r.URL)
+			}
+			body := `{"` + root + `":[],"meta":{"next_cursor":"cursor-2","prev_cursor":"cursor-1"}}`
+			return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
+		})}
+	}
+	query := Query{"limit": 2, "after": "cursor-1"}
+
+	plans, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("plan_entitlements")).PlanEntitlement("standard").GetList(context.Background(), query)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plans.Meta == nil || plans.Meta.NextCursor == nil || *plans.Meta.NextCursor != "cursor-2" {
+		t.Fatalf("unexpected plan meta: %+v", plans.Meta)
+	}
+
+	contracts, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("entitlements")).ContractEntitlement("contract-1").GetList(context.Background(), query)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if contracts.Meta == nil || contracts.Meta.NextCursor == nil || *contracts.Meta.NextCursor != "cursor-2" {
+		t.Fatalf("unexpected contract meta: %+v", contracts.Meta)
+	}
+}
