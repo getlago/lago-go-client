@@ -68,21 +68,3 @@ func (r *ContractEntitlementService) DeleteValue(ctx context.Context, featureCod
 	}
 	return result.Entitlement, nil
 }
-
-// DeletePrivilege removes the value of one privilege from the entitlement.
-//
-// Deprecated: Use DeleteValue instead.
-func (r *ContractEntitlementService) DeletePrivilege(ctx context.Context, featureCode string, privilegeCode string, options ...Query) (*ContractEntitlementObject, error) {
-	return r.DeleteValue(ctx, featureCode, privilegeCode, options...)
-}
-
-// Update calls PATCH /contracts/{contract_external_id}/entitlements with the whole entitlement map.
-//
-// Deprecated: The API no longer serves this route. Use Create, UpdateValue, PatchValue, DeleteValue or Delete instead.
-func (r *ContractEntitlementService) Update(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]ContractEntitlementObject, error) {
-	var result ContractEntitlementsCollection
-	if err := r.client.request(ctx, "PATCH", "/contracts/{contract_external_id}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.Entitlements, nil
-}

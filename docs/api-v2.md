@@ -209,7 +209,7 @@ _, err = client.ContractWalletTransaction("contract-123", "prepaid").GetList(ctx
     lagov2.Query{"contract_code": "annual"})
 ```
 
-An entitlement grants one feature: `Create` adds it, `UpdateValue`, `PatchValue` and `DeleteValue` change one privilege value, and `Delete` removes it. `Replace`, `Update` and `DeletePrivilege` are deprecated: the API no longer serves the whole-map routes, and `DeletePrivilege` calls `DeleteValue`. Wallet create and update methods take resource attributes, like other resources.
+An entitlement grants one feature: `Create` adds it, `UpdateValue`, `PatchValue` and `DeleteValue` change one privilege value, and `Delete` removes it. Wallet create and update methods take resource attributes, like other resources.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.

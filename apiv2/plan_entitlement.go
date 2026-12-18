@@ -68,32 +68,3 @@ func (r *PlanEntitlementService) DeleteValue(ctx context.Context, featureCode st
 	}
 	return result.PlanEntitlement, nil
 }
-
-// DeletePrivilege removes the value of one privilege from the entitlement.
-//
-// Deprecated: Use DeleteValue instead.
-func (r *PlanEntitlementService) DeletePrivilege(ctx context.Context, featureCode string, privilegeCode string, options ...Query) (*PlanEntitlementObject, error) {
-	return r.DeleteValue(ctx, featureCode, privilegeCode, options...)
-}
-
-// Replace calls POST /plans/{plan_code}/entitlements with the whole entitlement map.
-//
-// Deprecated: The API no longer serves this route. Use Create, UpdateValue, PatchValue, DeleteValue or Delete instead.
-func (r *PlanEntitlementService) Replace(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]PlanEntitlementObject, error) {
-	var result PlanEntitlementsCollection
-	if err := r.client.request(ctx, "POST", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.PlanEntitlements, nil
-}
-
-// Update calls PATCH /plans/{plan_code}/entitlements with the whole entitlement map.
-//
-// Deprecated: The API no longer serves this route. Use Create, UpdateValue, PatchValue, DeleteValue or Delete instead.
-func (r *PlanEntitlementService) Update(ctx context.Context, input *EntitlementsUpdateInput, options ...Query) ([]PlanEntitlementObject, error) {
-	var result PlanEntitlementsCollection
-	if err := r.client.request(ctx, "PATCH", "/plans/{plan_code}/entitlements", r.identifiers(map[string]string{}), mergeQuery(options), input, &result); err != nil {
-		return nil, err
-	}
-	return result.PlanEntitlements, nil
-}
