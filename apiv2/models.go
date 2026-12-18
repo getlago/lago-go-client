@@ -2698,13 +2698,6 @@ type PlanEntitlementsCollection struct {
 	Meta             *CursorPaginationMeta   `json:"meta,omitempty"`
 }
 
-// EntitlementsUpdateInput is the body of the whole-map entitlement routes.
-//
-// Deprecated: The API no longer serves these routes. Use EntitlementCreate and the value inputs instead.
-type EntitlementsUpdateInput struct {
-	Entitlements map[string]map[string]any `json:"entitlements"`
-}
-
 type EntitlementCreateValue struct {
 	PrivilegeCode string `json:"privilege_code"`
 	Value         any    `json:"value"`

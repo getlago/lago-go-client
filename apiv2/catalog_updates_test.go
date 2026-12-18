@@ -15,51 +15,6 @@ type catalogSyncTransport func(*http.Request) (*http.Response, error)
 
 func (f catalogSyncTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-func TestCatalogEntitlementMapsAreWrappedOnce(t *testing.T) {
-	for _, owner := range []string{"plan", "contract"} {
-		t.Run(owner, func(t *testing.T) {
-			responseRoot := "plan_entitlements"
-			expectedMethod := "POST"
-			path := "/api/v2/plans/standard/entitlements"
-			if owner == "contract" {
-				responseRoot = "contract_entitlements"
-				expectedMethod = "PATCH"
-				path = "/api/v2/contracts/customer-1/entitlements"
-			}
-			client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
-				body, err := io.ReadAll(r.Body)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if r.Method != expectedMethod || r.URL.Path != path {
-					t.Fatalf("unexpected request: %s %s", r.Method, r.URL)
-				}
-				var sent map[string]any
-				if err := json.Unmarshal(body, &sent); err != nil {
-					t.Fatal(err)
-				}
-				if !reflect.DeepEqual(sent, map[string]any{"entitlements": map[string]any{"analytics": map[string]any{"seats": float64(10), "sso": false}}}) {
-					t.Fatalf("unexpected body: %s", body)
-				}
-				if owner == "contract" && r.URL.Query().Get("contract_code") != "annual" {
-					t.Fatal("missing contract code")
-				}
-				return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(`{"` + responseRoot + `":[]}`)), Request: r}, nil
-			})})
-			input := &EntitlementsUpdateInput{Entitlements: map[string]map[string]any{"analytics": {"seats": 10, "sso": false}}}
-			if owner == "plan" {
-				if _, err := client.PlanEntitlement("standard").Replace(context.Background(), input); err != nil {
-					t.Fatal(err)
-				}
-			} else {
-				if _, err := client.ContractEntitlement("customer-1").Update(context.Background(), input, Query{"contract_code": "annual"}); err != nil {
-					t.Fatal(err)
-				}
-			}
-		})
-	}
-}
-
 func TestCatalogWalletSelectorsPreserveVariantFields(t *testing.T) {
 	for _, body := range []string{
 		`{"type":"fee_type","code":"metered"}`,
