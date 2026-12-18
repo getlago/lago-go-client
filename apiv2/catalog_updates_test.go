@@ -3,6 +3,7 @@ package apiv2
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"reflect"
@@ -21,7 +22,7 @@ func TestCatalogEntitlementMapsAreWrappedOnce(t *testing.T) {
 			expectedMethod := "POST"
 			path := "/api/v2/plans/standard/entitlements"
 			if owner == "contract" {
-				responseRoot = "entitlements"
+				responseRoot = "contract_entitlements"
 				expectedMethod = "PATCH"
 				path = "/api/v2/contracts/customer-1/entitlements"
 			}
@@ -102,6 +103,75 @@ func TestCatalogUsageSegmentsAndRemovedContractFields(t *testing.T) {
 	for _, model := range []any{ContractCreate{}, ContractUpdate{}, ContractObject{}} {
 		if _, ok := reflect.TypeOf(model).FieldByName("BillingTime"); ok {
 			t.Fatalf("removed billing_time still exists in %T", model)
+		}
+	}
+}
+
+func TestCatalogEntitlementListsArePaginated(t *testing.T) {
+	transport := func(root string) *http.Client {
+		return &http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+			if r.Method != "GET" || r.URL.Query().Get("limit") != "2" || r.URL.Query().Get("before") != "cursor-1" || r.URL.Query().Get("include_total_count") != "true" {
+				t.Fatalf("unexpected request: %s %s", r.Method, r.URL)
+			}
+			body := `{"` + root + `":[],"meta":{"next_cursor":"cursor-2","prev_cursor":null,"total_count":3}}`
+			return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
+		})}
+	}
+	query := Query{"limit": 2, "before": "cursor-1", "include_total_count": true}
+
+	plans, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("plan_entitlements")).PlanEntitlement("standard").GetList(context.Background(), query)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plans.Meta == nil || plans.Meta.NextCursor == nil || *plans.Meta.NextCursor != "cursor-2" || plans.Meta.TotalCount == nil || *plans.Meta.TotalCount != 3 {
+		t.Fatalf("unexpected plan meta: %+v", plans.Meta)
+	}
+
+	contracts, err := New().SetRetryPolicy(nil).SetHTTPClient(transport("contract_entitlements")).ContractEntitlement("contract-1").GetList(context.Background(), query)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if contracts.Meta == nil || contracts.Meta.NextCursor == nil || *contracts.Meta.NextCursor != "cursor-2" || contracts.Meta.TotalCount == nil || *contracts.Meta.TotalCount != 3 {
+		t.Fatalf("unexpected contract meta: %+v", contracts.Meta)
+	}
+}
+
+func TestContractEntitlementListParsesSpecResponse(t *testing.T) {
+	// Response shape of the findAllContractEntitlements example in lago-openapi.
+	body := `{"contract_entitlements":[{"lago_contract_id":"1a901a90-1a90-1a90-1a90-1a901a901a90","feature_code":"analytics","source":"plan","values":[{"privilege_code":"seats","value":20,"plan_value":10,"source":"contract"}]}],"meta":{"next_cursor":null,"prev_cursor":null}}`
+	client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
+	})})
+
+	list, err := client.ContractEntitlement("contract_123").GetList(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(list.Entitlements) != 1 {
+		t.Fatalf("expected one entitlement, got %+v", list.Entitlements)
+	}
+	got := list.Entitlements[0]
+	if got.FeatureCode != "analytics" || got.Source != "plan" || len(got.Values) != 1 || got.Values[0].PrivilegeCode != "seats" || got.Values[0].Source != "contract" {
+		t.Fatalf("unexpected entitlement: %+v", got)
+	}
+	if list.Meta == nil || list.Meta.NextCursor != nil {
+		t.Fatalf("unexpected meta: %+v", list.Meta)
+	}
+}
+
+func TestCatalogEntitlementListsReturnPaginationErrors(t *testing.T) {
+	client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+		body := `{"code":"invalid_pagination_parameter","details":[{"code":"invalid_token","field":"after","meta":{}}]}`
+		return &http.Response{StatusCode: 400, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
+	})})
+	query := Query{"after": "bad"}
+
+	_, planErr := client.PlanEntitlement("standard").GetList(context.Background(), query)
+	_, contractErr := client.ContractEntitlement("contract-1").GetList(context.Background(), query)
+	for _, err := range []error{planErr, contractErr} {
+		var apiError *APIError
+		if !errors.As(err, &apiError) || apiError.HTTPStatusCode != 400 || apiError.Code != "invalid_pagination_parameter" || len(apiError.Details) != 1 || apiError.Details[0].Field != "after" {
+			t.Fatalf("unexpected error: %v", err)
 		}
 	}
 }
