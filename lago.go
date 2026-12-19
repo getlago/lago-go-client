@@ -131,9 +131,12 @@ func New() *Client {
 
 	retryPolicy := DefaultRetryPolicy()
 
+	// BaseUrl and BaseIngestUrl hold the origin without apiPath, like SetBaseURL
+	// stores them. SetUseIngestService(false) feeds BaseUrl back into SetBaseURL,
+	// which appends apiPath again.
 	return &Client{
-		BaseUrl:          url,
-		BaseIngestUrl:    url,
+		BaseUrl:          baseURL,
+		BaseIngestUrl:    baseURL,
 		HttpClient:       restyClient,
 		IngestHttpClient: ingestRestyClient,
 		RetryPolicy:      retryPolicy,
