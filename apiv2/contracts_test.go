@@ -159,7 +159,7 @@ func TestOpenAPIOperations(t *testing.T) {
 func TestOpenAPISchemaSamples(t *testing.T) {
 	var samples map[string]json.RawMessage
 	readFixture(t, "schema_samples.json", &samples)
-	if len(samples) != 243 || len(schemaFactories) != 243 {
+	if len(samples) != 245 || len(schemaFactories) != 245 {
 		t.Fatal("incomplete schema coverage")
 	}
 	for name, sample := range samples {

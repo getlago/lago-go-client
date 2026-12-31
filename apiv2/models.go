@@ -621,11 +621,12 @@ type CatalogWalletAlertUpdate struct {
 }
 
 type ContractAlertCreate struct {
-	Code       string                    `json:"code"`
-	Name       Optional[string]          `json:"name,omitzero"`
-	AlertType  string                    `json:"alert_type"`
-	Scope      []ContractAlertScopeInput `json:"scope"`
-	Thresholds []AlertThresholdInput     `json:"thresholds"`
+	Code       string                             `json:"code"`
+	Name       Optional[string]                   `json:"name,omitzero"`
+	AlertType  string                             `json:"alert_type"`
+	Scope      []ContractAlertScopeInput          `json:"scope"`
+	Window     Optional[ContractAlertWindowInput] `json:"window,omitzero"`
+	Thresholds []AlertThresholdInput              `json:"thresholds"`
 }
 
 type ContractAlertUpdate struct {
@@ -2631,6 +2632,10 @@ type ContractAlertScopeObject struct {
 	WithProductFilters *bool     `json:"with_product_filters,omitempty"`
 }
 
+type ContractAlertWindowObject struct {
+	Type string `json:"type"`
+}
+
 type ContractAlertObject struct {
 	LagoID             string                     `json:"lago_id"`
 	ExternalContractID string                     `json:"external_contract_id"`
@@ -2638,6 +2643,7 @@ type ContractAlertObject struct {
 	Name               *string                    `json:"name"`
 	AlertType          string                     `json:"alert_type"`
 	Scope              []ContractAlertScopeObject `json:"scope"`
+	Window             *ContractAlertWindowObject `json:"window,omitempty"`
 	Direction          string                     `json:"direction"`
 	Thresholds         []AlertThresholdObject     `json:"thresholds"`
 	PreviousValue      string                     `json:"previous_value"`
@@ -2657,6 +2663,10 @@ type ContractAlertScopeInput struct {
 	ProductCode        string             `json:"product_code"`
 	ProductFilterCodes Optional[[]string] `json:"product_filter_codes,omitzero"`
 	WithProductFilters Optional[bool]     `json:"with_product_filters,omitzero"`
+}
+
+type ContractAlertWindowInput struct {
+	Type string `json:"type"`
 }
 
 type AlertThresholdInput struct {
