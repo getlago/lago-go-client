@@ -130,3 +130,53 @@ func TestCatalogEntitlementListsReturnPaginationErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestContractAlertWindow(t *testing.T) {
+	for _, test := range []struct {
+		name         string
+		window       Optional[ContractAlertWindowInput]
+		requestBody  string
+		responseBody string
+		want         *ContractAlertWindowObject
+	}{
+		{
+			name:         "lifetime",
+			window:       Value(ContractAlertWindowInput{Type: "lifetime"}),
+			requestBody:  `{"alert":{"code":"lifetime_spend","alert_type":"usage_amount","scope":[],"window":{"type":"lifetime"},"thresholds":[{"value":"100.0"}]}}`,
+			responseBody: `{"alert":{"code":"lifetime_spend","window":{"type":"lifetime"}}}`,
+			want:         &ContractAlertWindowObject{Type: "lifetime"},
+		},
+		{
+			name:         "unset and missing from the response",
+			requestBody:  `{"alert":{"code":"lifetime_spend","alert_type":"usage_amount","scope":[],"thresholds":[{"value":"100.0"}]}}`,
+			responseBody: `{"alert":{"code":"lifetime_spend"}}`,
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			client := New().SetRetryPolicy(nil).SetHTTPClient(&http.Client{Transport: catalogSyncTransport(func(r *http.Request) (*http.Response, error) {
+				body, err := io.ReadAll(r.Body)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if r.Method != "POST" || !strings.HasSuffix(r.URL.Path, "/contracts/contract_123/alerts") || !jsonEqual(t, body, []byte(test.requestBody)) {
+					t.Fatalf("unexpected request: %s %s %s", r.Method, r.URL, body)
+				}
+				return &http.Response{StatusCode: 200, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(test.responseBody)), Request: r}, nil
+			})})
+
+			alert, err := client.ContractAlert("contract_123").Create(context.Background(), &ContractAlertCreate{
+				Code:       "lifetime_spend",
+				AlertType:  "usage_amount",
+				Scope:      []ContractAlertScopeInput{},
+				Window:     test.window,
+				Thresholds: []AlertThresholdInput{{Value: "100.0"}},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(alert.Window, test.want) {
+				t.Fatalf("unexpected window: %+v", alert.Window)
+			}
+		})
+	}
+}
